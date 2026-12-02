@@ -1,4 +1,4 @@
-import { ADD_SUBJECT, ADD_TUTORIAL, ADD_GAME_PLAY_INSTANCE, ADD_SURVEY, ADD_EVENT, api } from './config'
+import { ADD_SUBJECT, ADD_GAME_PLAY_INSTANCE, ADD_EVENT, api } from './config'
 
 let DEBUG = true
 
