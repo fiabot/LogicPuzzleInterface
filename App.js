@@ -70,7 +70,7 @@ export default function App() {
     const queryString = window.location.search
     const params = new URLSearchParams(queryString)
     setUserId(params.get("userId"))
-    addSubject(params.get("userId"), studyMode)
+    addSubject(params.get("userId"), study_modes[mode_i])
     console.log(`User ID: ${params.get("userId")}`)
   }, [])
 
