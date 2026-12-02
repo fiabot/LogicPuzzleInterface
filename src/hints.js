@@ -12,7 +12,7 @@ let recordHint = (userId, time, hint, strikes, i, instanceId) =>{
 
 
 let Hints = ({hints, time, strikes, setStrikes, instanceId}) => {
-    userId = useContext(UserContext)
+    let userId = useContext(UserContext)
     let toggleStrike = (idx) => {
         const nextStrikes= strikes.map((c, i) => {
             if (i === idx) {

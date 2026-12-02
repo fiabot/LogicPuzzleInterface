@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from 'react';
-import { addButtonPress, addCellChange, createGamePlayInstance, addStrugglingToggle } from './API/SendToApi';
+import { addButtonPress, addCellChange, addStrugglingToggle, createGamePlayInstance } from './API/SendToApi';
 import SubGrid from "./SubGrid";
 import Category from "./categoryModel";
 import PuzzleModel from "./puzzleModel";
@@ -280,7 +280,7 @@ let PuzzleGrid = ({ puzzleName, puzzle, setPuzzle, select, instanceId, setInstan
     let displayGrid = [];
     let displayRowIdx = 1;
     let [isCorrect, setCorrect] = useState(false);
-    userId = useContext(UserContext)
+    let userId = useContext(UserContext)
 
     let getCurGrid = () => {
         return stateGridToArray(p, puzzle)
