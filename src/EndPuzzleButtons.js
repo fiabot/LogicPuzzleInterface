@@ -1,6 +1,7 @@
 import Popup from 'reactjs-popup';
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState, useMemo, useContext } from 'react';
 import { addButtonPress } from './Firestore/sendData';
+import { UserContext } from './Context';
 
 
 let CorrectPop = ({isCorrect, time}) => {
@@ -21,12 +22,13 @@ let CorrectPop = ({isCorrect, time}) => {
 };
 
 let FinishButtons = ({ giveUp, isCorrect, clearPuzzle, puzzle, finish,instanceId, time}) => {
+    let userId = useContext(UserContext)
 
     let checkSolution = () => {
 
         let newTime = new Date()
         let ms = newTime - time 
-        addButtonPress(instanceId, ms, "check"); 
+        addButtonPress(userId, instanceId, ms, "check"); 
         setShowPopup(true)}
 
     

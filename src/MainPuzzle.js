@@ -1,14 +1,16 @@
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import Hints from "./Hints";
 import PuzzleGrid, { clearPuzzle, initializePuzzle, recordAndSubmit, recordPuzzle, recordStruggling } from "./PuzzleUtils";
 import StateSelector from "./StateSelector";
 import { useInterval } from './useInterval';
+import { UserContext } from './Context';
 
 let MainPuzzle = ({ p, gridState, setGridState, time, timeout = 10, finish, studyMode, struggling, setStruggling }) => {
     let [select, setSelect] = useState("O");
     let [strikes, setStrikes] = useState([]);
     let [instanceId, setInstanceId] = useState(null);
     let [idleTime, setIdleTime] = useState("O");
+    let userId = useContext(UserContext)
     useInterval(() => {
         // Your custom logic here
         setIdleTime(idleTime + 1);
@@ -39,7 +41,7 @@ let MainPuzzle = ({ p, gridState, setGridState, time, timeout = 10, finish, stud
         if (!struggling) {
             setIdleTime(0);
         }
-        recordStruggling(gridState, time, struggling, instanceId)
+        recordStruggling(userId, gridState, time, struggling, instanceId)
     }, [struggling])
 
     let disabled = (studyMode == "FORCED" && struggling)
@@ -55,9 +57,9 @@ let MainPuzzle = ({ p, gridState, setGridState, time, timeout = 10, finish, stud
                 </div>
                 <div className="puzzleRight">
                     <Hints hints={p.hints} time={time} setStrikes={setStrikes} strikes={strikes} instanceId={instanceId} />
-                    <button onClick={() => clearPuzzle(gridState, setGridState, strikes, setStrikes, instanceId, time)}>Clear Grid</button>
+                    <button onClick={() => clearPuzzle(userId, gridState, setGridState, strikes, setStrikes, instanceId, time)}>Clear Grid</button>
                     <br />
-                    <button onClick={() => recordAndSubmit(instanceId, time, finish)}>Finish</button>
+                    <button onClick={() => recordAndSubmit(userId, instanceId, time, finish)}>Finish</button>
                     <br />
                 </div>
             </div>

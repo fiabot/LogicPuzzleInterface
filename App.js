@@ -63,7 +63,7 @@ export default function App() {
     let mode_i = Math.floor(Math.random() * study_modes.length);
     setStudyMode(study_modes[mode_i])
     console.log(`Study mode: ${study_modes[mode_i]}`)
-    addSubject(studyMode)
+    addSubject(userId, studyMode)
 
     let files = ["puzzles/hub.json"]
     setFiles(files)

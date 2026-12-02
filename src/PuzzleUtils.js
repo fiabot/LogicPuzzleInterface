@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { addButtonPress, addCellChange, createGamePlayInstance, addStrugglingToggle } from './API/SendToApi';
 import SubGrid from "./SubGrid";
 import Category from "./categoryModel";
 import PuzzleModel from "./puzzleModel";
 
 import axios from 'axios';
+import { UserContext } from './Context';
 export function loadPuzzle(file, setP) {
     axios.get(file)
         .then(response => {
@@ -163,7 +164,7 @@ const isSolved = (gameState, solution) => {
     }
 }
 
-export const recordPuzzle = (puzzle, solution, time, instanceId) => {
+export const recordPuzzle = (userId, puzzle, solution, time, instanceId) => {
     let newTime = new Date()
     let ms = newTime - time
     let gridStr = puzzleToString(puzzle)
@@ -175,17 +176,17 @@ export const recordPuzzle = (puzzle, solution, time, instanceId) => {
     return [correct, incorrect, total]
 }
 
-export const recordStruggling = (puzzle, time, struggling, instanceId) => {
+export const recordStruggling = (userId, puzzle, time, struggling, instanceId) => {
     let newTime = new Date()
     let ms = newTime - time
     let gridStr = puzzleToString(puzzle)
     if (instanceId != null) {
-        addStrugglingToggle(instanceId, time, struggling);
+        addStrugglingToggle(userId, instanceId, time, struggling);
     }
 }
 
-export const clearPuzzle = (puzzle, setPuzzle, strikes, setStrikes, instanceId, time) => {
-    addButtonPress(instanceId, time, "clear")
+export const clearPuzzle = (userId, puzzle, setPuzzle, strikes, setStrikes, instanceId, time) => {
+    addButtonPress(userId, instanceId, time, "clear")
     updatePuzzle = JSON.parse(JSON.stringify(puzzle));
     for (row of updatePuzzle) {
         for (subgrid of row) {
@@ -266,12 +267,12 @@ export const initializePuzzle = (p) => {
     return puzzle
 }
 
-export const recordAndSubmit = (instanceId, time, finish) => {
+export const recordAndSubmit = (userId, instanceId, time, finish) => {
     console.log("FINAL FIN???")
     console.log(finish)
     let newTime = new Date()
     let ms = newTime - time
-    addButtonPress(instanceId, ms, "submit");
+    addButtonPress(userId, instanceId, ms, "submit");
     finish();
 }
 
@@ -279,6 +280,7 @@ let PuzzleGrid = ({ puzzleName, puzzle, setPuzzle, select, instanceId, setInstan
     let displayGrid = [];
     let displayRowIdx = 1;
     let [isCorrect, setCorrect] = useState(false);
+    userId = useContext(UserContext)
 
     let getCurGrid = () => {
         return stateGridToArray(p, puzzle)
@@ -287,7 +289,7 @@ let PuzzleGrid = ({ puzzleName, puzzle, setPuzzle, select, instanceId, setInstan
     useEffect(() => {
         async function fetchData() {
             // You can await here
-            createGamePlayInstance(p.num).then((data) => { setInstanceId(data); })
+            createGamePlayInstance(userId, p.num).then((data) => { setInstanceId(data); })
         } fetchData()
     }, [p]);
 

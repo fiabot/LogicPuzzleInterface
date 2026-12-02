@@ -1,6 +1,4 @@
 import { ADD_SUBJECT, ADD_TUTORIAL, ADD_GAME_PLAY_INSTANCE, ADD_SURVEY, ADD_EVENT, api } from './config'
-import { UserContext } from '../Context';
-import { useContext } from 'react';
 
 let DEBUG = true
 
@@ -13,7 +11,7 @@ export const addSubject = async (userId, studyMode) => {
         return
     }
 
-    response = await api.post(ADD_SUBJECT, {
+    let response = await api.post(ADD_SUBJECT, {
         userId: userId,
         studyMode: studyMode,
     })
@@ -23,12 +21,12 @@ export const addSubject = async (userId, studyMode) => {
     return response
 }
 
-export const createGamePlayInstance = async (pid) => {
+export const createGamePlayInstance = async (userId, pid) => {
     console.log(`Log create game play instance for puzzle ${pid}`)
     if (DEBUG) {
         return
     }
-    response = await api.post(ADD_GAME_PLAY_INSTANCE, {
+    let response = await api.post(ADD_GAME_PLAY_INSTANCE, {
         userId: userId,
         pid: pid,
         conceded: true,
@@ -42,12 +40,12 @@ export const createGamePlayInstance = async (pid) => {
     return response
 }
 
-export const addCellChange = async (instanceId, time, puzzleState, correct, incorrect, solved) => {
+export const addCellChange = async (userId, instanceId, time, puzzleState, correct, incorrect, solved) => {
     console.log(`Log cell change to ${instanceId}`)
     if (DEBUG) {
         return
     }
-    response = await api.post(ADD_EVENT, {
+    let response = await api.post(ADD_EVENT, {
         userId: userId, 
         time: time, 
         type: "cellChange", 
@@ -60,12 +58,12 @@ export const addCellChange = async (instanceId, time, puzzleState, correct, inco
     return response
 }
 
-export const addStrugglingToggle = async (instanceId, time, struggling) => {
+export const addStrugglingToggle = async (userId, instanceId, time, struggling) => {
     console.log(`Log struggling change to ${instanceId}`)
     if (DEBUG) {
         return
     }
-    response = await api.post(ADD_EVENT, {
+    let response = await api.post(ADD_EVENT, {
         userId: userId,
         instanceId: instanceId, 
         time: time, 
@@ -76,12 +74,12 @@ export const addStrugglingToggle = async (instanceId, time, struggling) => {
     return response
 }
 
-export const addHintToggle = async (instanceId, time, hint, striked) => {
+export const addHintToggle = async (userId, instanceId, time, hint, striked) => {
     console.log(`Log hint toggle for ${instanceId}`)
     if (DEBUG) {
         return
     }
-    response = await api.post(ADD_EVENT, {
+    let response = await api.post(ADD_EVENT, {
         userId: userId,
         instanceId: instanceId, 
         time: time, 
@@ -93,12 +91,12 @@ export const addHintToggle = async (instanceId, time, hint, striked) => {
     return response
 }
 
-export const addButtonPress = async (instanceId, time, button) => {
+export const addButtonPress = async (userId, instanceId, time, button) => {
     console.log(`Log button press ${button} for ${instanceId}`)
     if (DEBUG) {
         return
     }
-    response = await api.post(ADD_EVENT, {
+    let response = await api.post(ADD_EVENT, {
         userId: userId,
         instanceId: instanceId, 
         time: time, 
