@@ -16,7 +16,7 @@ export const addSubject = async (userId, studyMode) => {
         studyMode: studyMode,
     })
 
-    console.log(`Response: ${response}`)
+    console.log("Response: ", response)
 
     return response
 }
@@ -36,7 +36,7 @@ export const createGamePlayInstance = async (userId, pid) => {
         numIncorrect: 0,
         numCorrect: 0,
     });
-    console.log(`Response: ${response}`)
+    console.log("Response: ", response)
     return response
 }
 
@@ -54,7 +54,7 @@ export const addCellChange = async (userId, instanceId, time, puzzleState, corre
         incorrect: incorrect, 
         solved: solved,
     })
-    console.log(`Response: ${response}`)
+    console.log("Response: ", response)
     return response
 }
 
@@ -70,7 +70,7 @@ export const addStrugglingToggle = async (userId, instanceId, time, struggling) 
         type: "strugglingToggle", 
         struggling: struggling,
     })
-    console.log(`Response: ${response}`)
+    console.log("Response: ", response)
     return response
 }
 
@@ -87,7 +87,7 @@ export const addHintToggle = async (userId, instanceId, time, hint, striked) => 
         hint: hint, 
         striked: striked,
     })
-    console.log(`Response: ${response}`)
+    console.log("Response: ", response)
     return response
 }
 
@@ -103,6 +103,6 @@ export const addButtonPress = async (userId, instanceId, time, button) => {
         type: "buttonClick", 
         button: button,
     })
-    console.log(`Response: ${response}`)
+    console.log("Response: ", response)
     return response
 }
