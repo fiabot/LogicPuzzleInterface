@@ -27,7 +27,7 @@ let MainPuzzle = ({ p, gridState, setGridState, time, timeout = 10, finish, stud
         let hasError = false
         // run something every time something changes
         if (p && gridState.length > 0 && gridState[0].length > 0) {
-            let [_0, incorrect, _1] = recordPuzzle(gridState, p.solutionString, time, instanceId)
+            let [_0, incorrect, _1] = recordPuzzle(userId, gridState, p.solutionString, time, instanceId)
             if (incorrect > 0) {
                 hasError = true
             }

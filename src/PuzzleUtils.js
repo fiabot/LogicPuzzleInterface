@@ -75,7 +75,9 @@ export const puzzleToString = (puzzle) => {
 const amountCorrect = (gameState, solution) => {
     if (gameState.length != solution.length) {
         console.log("Incorrect formatting for puzzle")
+        console.log("GAME STATE:")
         console.log(gameState)
+        console.log("SOLUTION:")
         console.log(solution)
         return [0, 0, 0]
     } else {
@@ -171,7 +173,7 @@ export const recordPuzzle = (userId, puzzle, solution, time, instanceId) => {
     let [correct, incorrect, total] = amountCorrect(gridStr, solution)
 
     if (instanceId != null) {
-        addCellChange(instanceId, ms, gridStr, correct, incorrect, isSolved(gridStr, solution));
+        addCellChange(userId, instanceId, ms, gridStr, correct, incorrect, isSolved(gridStr, solution));
     }
     return [correct, incorrect, total]
 }
