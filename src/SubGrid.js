@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Cell from "./Cell";
 
-export default SubGrid = ({ puzzleName, puzzle, setPuzzle, row, col, numRows, numCols, cells, topCat = null, leftCat = null, select = "*" }) => {
+let SubGrid = ({ puzzleName, puzzle, setPuzzle, row, col, numRows, numCols, cells, topCat = null, leftCat = null, select = "*" }) => {
 
     // displayGrid.push(<div style={{ gridRow: displayRowIdx, gridColumn: displayColIdx }}><span className="leftCategoryText">{leftCategories[row]}</span></div>)
 
@@ -16,8 +16,8 @@ export default SubGrid = ({ puzzleName, puzzle, setPuzzle, row, col, numRows, nu
         if (leftCat != null) {
             displayColIdx = 3; // Shift for left category header and entities.
         }
-        maxColumn = topCat.entities.length + displayColIdx;
-        headerColumn = `${displayColIdx} / ${maxColumn}`
+        let maxColumn = topCat.entities.length + displayColIdx;
+        let headerColumn = `${displayColIdx} / ${maxColumn}`
         displayGrid.push(<div className="topCategoryText" style={{ gridRow: displayRowIdx, gridColumn: headerColumn }} key="-2,0">{topCat.name}</div>)
         displayRowIdx++;
         for (const [i, entity] of topCat.entities.entries()) {
@@ -29,8 +29,8 @@ export default SubGrid = ({ puzzleName, puzzle, setPuzzle, row, col, numRows, nu
 
     if (leftCat != null) {
         let displayColIdx = 1;
-        maxRow = leftCat.entities.length + displayRowIdx;
-        headerRow = `${displayRowIdx} / ${maxRow}`
+        let maxRow = leftCat.entities.length + displayRowIdx;
+        let headerRow = `${displayRowIdx} / ${maxRow}`
         displayGrid.push(<div className="leftCategoryText" style={{ gridRow: headerRow, gridColumn: displayColIdx }} key="0,-2">{leftCat.name}</div>)
     }
 
@@ -80,3 +80,5 @@ function initializeSubGrid(numRows, numCols) {
 
     return subgrid;
 }
+
+export default SubGrid;

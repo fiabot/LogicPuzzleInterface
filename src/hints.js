@@ -10,9 +10,7 @@ let recordHint = (time, hint, strikes, i, instanceId) =>{
 }
 
 
-export default Hints = ({hints, time, strikes, setStrikes, instanceId}) => {
-
-
+let Hints = ({hints, time, strikes, setStrikes, instanceId}) => {
     let toggleStrike = (idx) => {
         const nextStrikes= strikes.map((c, i) => {
             if (i === idx) {
@@ -54,3 +52,5 @@ export default Hints = ({hints, time, strikes, setStrikes, instanceId}) => {
             {hintsList}
         </div>);
 }
+
+export default Hints;

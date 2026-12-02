@@ -14,13 +14,13 @@ let toggleState = (puzzle, setPuzzle, select, subGridRow, subGridCol, row, col) 
     // addUserAction(pid, "mark", {cell, mark}, time)
 }
 
-export default Cell = ({ puzzleName, puzzle, setPuzzle, subGridRow, subGridCol, row, col, mousedown = false, topText = "", leftText = "", select = "*" }) => {
+let Cell = ({ puzzleName, puzzle, setPuzzle, subGridRow, subGridCol, row, col, mousedown = false, topText = "", leftText = "", select = "*" }) => {
 
     let className = "";
     let text = ""
     let frozen = false
 
-    state = puzzle[subGridRow][subGridCol][row][col]
+    let state = puzzle[subGridRow][subGridCol][row][col]
 
     if (state == "X") {
         className = "notlinked"
@@ -59,3 +59,4 @@ export default Cell = ({ puzzleName, puzzle, setPuzzle, subGridRow, subGridCol, 
     }
 
 }
+export default Cell;

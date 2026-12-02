@@ -4,7 +4,7 @@ import PuzzleGrid, { clearPuzzle, initializePuzzle, recordAndSubmit, recordPuzzl
 import StateSelector from "./StateSelector";
 import { useInterval } from './useInterval';
 
-export default MainPuzzle = ({ p, gridState, setGridState, time, timeout=10, finish, studyMode, struggling, setStruggling}) => {
+let MainPuzzle = ({ p, gridState, setGridState, time, timeout = 10, finish, studyMode, struggling, setStruggling }) => {
     let [select, setSelect] = useState("O");
     let [strikes, setStrikes] = useState([]);
     let [instanceId, setInstanceId] = useState(null);
@@ -25,7 +25,7 @@ export default MainPuzzle = ({ p, gridState, setGridState, time, timeout=10, fin
         let hasError = false
         // run something every time something changes
         if (p && gridState.length > 0 && gridState[0].length > 0) {
-            [_, incorrect, _] = recordPuzzle(gridState, p.solutionString, time, instanceId)
+            let [_0, incorrect, _1] = recordPuzzle(gridState, p.solutionString, time, instanceId)
             if (incorrect > 0) {
                 hasError = true
             }
@@ -42,9 +42,9 @@ export default MainPuzzle = ({ p, gridState, setGridState, time, timeout=10, fin
         recordStruggling(gridState, time, struggling, instanceId)
     }, [struggling])
 
-    disabled = (studyMode == "FORCED" && struggling)
+    let disabled = (studyMode == "FORCED" && struggling)
     if (p && gridState.length > 0 && gridState[0].length > 0) {
-        return (<div disabled={disabled} style={{opacity: disabled? ".5": "1", pointerEvents: disabled? "none" : "auto"}} className="mainPuzzleContainer">
+        return (<div disabled={disabled} style={{ opacity: disabled ? ".5" : "1", pointerEvents: disabled ? "none" : "auto" }} className="mainPuzzleContainer">
             <h1>Puzzle</h1>
             <p>Fill in the grid!</p>
             <div className="mainPuzzle">
@@ -68,3 +68,5 @@ export default MainPuzzle = ({ p, gridState, setGridState, time, timeout=10, fin
         </div>)
     }
 }
+
+export default MainPuzzle;

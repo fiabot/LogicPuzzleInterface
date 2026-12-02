@@ -24,7 +24,7 @@ let innerSelectorEle = (state) => {
     return (<span className={className}> {text}</span>)
 }
 
-export default Selector = ({ selected, setSelect }) => {
+let Selector = ({ selected, setSelect }) => {
 
     let select = (idx) => {
         newToggles = []
@@ -53,3 +53,5 @@ export default Selector = ({ selected, setSelect }) => {
 
     return (<div>{toggles}</div>);
 }
+
+export default Selector;

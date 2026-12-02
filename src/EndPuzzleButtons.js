@@ -20,7 +20,7 @@ let CorrectPop = ({isCorrect, time}) => {
     </div>)
 };
 
-export default FinishButtons = ({ giveUp, isCorrect, clearPuzzle, puzzle, finish,instanceId, time}) => {
+let FinishButtons = ({ giveUp, isCorrect, clearPuzzle, puzzle, finish,instanceId, time}) => {
 
     let checkSolution = () => {
 
@@ -67,3 +67,5 @@ export default FinishButtons = ({ giveUp, isCorrect, clearPuzzle, puzzle, finish
             {showPopup? pop : ""}
         </div>)
 }
+
+export default FinishButtons;

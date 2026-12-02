@@ -64,9 +64,9 @@ export const puzzleToString = (puzzle) => {
     if (!puzzle) {
         return ""
     }
-    str = ""
+    let str = ""
     for (let row = 0; row < puzzle.length; row++) {
-        str += rowToString(puzzle[row], isFirst = row == 0)
+        str += rowToString(puzzle[row], row == 0)
     }
     return str
 }
@@ -166,7 +166,7 @@ const isSolved = (gameState, solution) => {
 export const recordPuzzle = (puzzle, solution, time, instanceId) => {
     let newTime = new Date()
     let ms = newTime - time
-    gridStr = puzzleToString(puzzle)
+    let gridStr = puzzleToString(puzzle)
     let [correct, incorrect, total] = amountCorrect(gridStr, solution)
 
     if (instanceId != null) {
@@ -178,7 +178,7 @@ export const recordPuzzle = (puzzle, solution, time, instanceId) => {
 export const recordStruggling = (puzzle, time, struggling, instanceId) => {
     let newTime = new Date()
     let ms = newTime - time
-    gridStr = puzzleToString(puzzle)
+    let gridStr = puzzleToString(puzzle)
     if (instanceId != null) {
         addStrugglingToggle(instanceId, time, struggling);
     }
@@ -244,7 +244,7 @@ const stateGridToArray = (puzzleDesc, stateGrid) => {
 
 export function createPuzzle(data) {
     let categories = []
-    for (cat in data.categories) {
+    for (let cat in data.categories) {
         cat = data.categories[cat]
         categories.push(new Category(cat.name, cat.entities))
     }
@@ -253,7 +253,7 @@ export function createPuzzle(data) {
 }
 
 export const initializePuzzle = (p) => {
-    puzzle = [[]]
+    let puzzle = [[]]
     let rowLength = p.leftRight.length;
     for (let row = 0; row < p.topBottom.length; row++) {
         puzzle[row] = []
@@ -275,7 +275,7 @@ export const recordAndSubmit = (instanceId, time, finish) => {
     finish();
 }
 
-export default PuzzleGrid = ({ puzzleName, puzzle, setPuzzle, select, instanceId, setInstanceId, p, time }) => {
+let PuzzleGrid = ({ puzzleName, puzzle, setPuzzle, select, instanceId, setInstanceId, p, time }) => {
     let displayGrid = [];
     let displayRowIdx = 1;
     let [isCorrect, setCorrect] = useState(false);
@@ -295,10 +295,10 @@ export default PuzzleGrid = ({ puzzleName, puzzle, setPuzzle, select, instanceId
     for (let row = 0; row < p.topBottom.length; row++) {
         let displayColIdx = 1;
         for (let col = 0; col < rowLength; col++) {
-            subgrid = puzzle[row][col]
+            let subgrid = puzzle[row][col]
 
-            topCat = null;
-            leftCat = null;
+            let topCat = null;
+            let leftCat = null;
 
             if (row == 0) {
                 topCat = p.leftRight[col]
@@ -316,3 +316,4 @@ export default PuzzleGrid = ({ puzzleName, puzzle, setPuzzle, select, instanceId
     return (<div className="puzzleGrid">{displayGrid}</div>);
 }
 
+export default PuzzleGrid;

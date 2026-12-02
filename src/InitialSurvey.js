@@ -1,3 +1,4 @@
+import { initializeApp } from "@react-native-firebase/app";
 import { useState } from "react";
 let answers = ["I little or no experience with this type of puzzle", "I have experience playing this type of puzzle"];
 let questions = ["How much have you played any type of logic puzzles, such as Sudoku or nonograms (examples shown below)?",
@@ -32,7 +33,7 @@ let ExperienceScale = ({ question, image, answers, responses, setResponses }) =>
 
 
 
-export default InitalSurvey = ({ postAnswers }) => {
+let InitalSurvey = ({ postAnswers }) => {
     let r = {}
     questions.map((question) => r[question] = -1);
     let [responses, setResponses] = useState(r);
@@ -58,3 +59,5 @@ export default InitalSurvey = ({ postAnswers }) => {
             <button className="submit" onClick={() => onclick()} type="button">Submit</button>
         </form></div>);
 }
+
+export default InitalSurvey;

@@ -61,7 +61,7 @@ let postResponse = (responses, instanceId, submit) => {
 
 }
 
-export default Survey = ({ instanceId, submit, questions }) => {
+let Survey = ({ instanceId, submit, questions }) => {
     let r = {}
     questions.map((question) => r[question] = -1);
     let [responses, setResponses] = useState(r);
@@ -76,3 +76,5 @@ export default Survey = ({ instanceId, submit, questions }) => {
             <button className="submit" onClick={() => postResponse(responses, instanceId, submit)} type="button">Submit</button>
         </form></div>);
 }
+
+export default Survey;

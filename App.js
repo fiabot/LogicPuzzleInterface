@@ -1,23 +1,12 @@
 import * as Linking from 'expo-linking';
 import { useEffect, useState } from 'react';
-import { addPuzzleSurvey, addSubject } from './src/Firestore/sendData';
-import InformedConsent from './src/InformedConsent';
-import InitialSurvey from './src/InitialSurvey';
+import { addSubject } from './src/API/SendToApi';
+import { UserContext } from './src/Context';
 import PuzzleManager from './src/PuzzleManager';
 import "./src/style.css";
 import Tutorial from './src/Tutorial';
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.29.3/full/pyodide.js"></script>
-
-let MODE = "consent"
-
-let questions = ["The puzzle was cognitively demanding.", "I had to think very hard when playing the puzzle.",
-  "The puzzle required a lot of mental gymnastics.", "The puzzle stimulated my brain.", "This puzzle doesn’t require a lot of mental effort.",
-  "The puzzle made me draw on all of my mental resources.", "The mental challenges in this puzzle had an impact on how I played.",
-
-  "I think the puzzle is fun.", "I enjoy playing the puzzle.",
-  "I feel bored while playing the puzzle.", "I am likely to recommend this puzzle to others.",
-  "If given the chance, I want to play this puzzle again."];
 
 function shuffleArray(array) {
   for (var i = array.length - 1; i > 0; i--) {
@@ -57,6 +46,8 @@ function getFiles() {
 
 }
 
+let MODE = "puzzle"
+
 export default function App() {
   let [puzzle, setPuzzle] = useState(null);
   let [mode, setMode] = useState(MODE)
@@ -64,31 +55,30 @@ export default function App() {
   let [content, setContent] = useState(<Tutorial imageFolder="tutorialSlides" numSlides={29} canSkip={12} startGame={() => { startGame() }} />);
   let [files, setFiles] = useState();
   let [studyMode, setStudyMode] = useState("none")
+  const [userId, setUserId] = useState(null);
 
   useEffect(() => {
 
-    let study_modes = ["NONE", "REQUESTED", "PASSIVE", "FORCED",  "PERMANENT"];
-    mode_i = Math.floor(Math.random() * study_modes.length);
+    let study_modes = ["NONE", "REQUESTED", "PASSIVE", "FORCED", "PERMANENT"];
+    let mode_i = Math.floor(Math.random() * study_modes.length);
     setStudyMode(study_modes[mode_i])
-    setStudyMode("FORCED")
-    
+    console.log(`Study mode: ${study_modes[mode_i]}`)
+    addSubject(studyMode)
+
     let files = ["puzzles/hub.json"]
     setFiles(files)
 
-    console.log(study_modes[mode_i])
+    const queryString = window.location.search
+    const params = new URLSearchParams(queryString)
+    setUserId(params.get("userId"))
+    console.log(`User ID: ${userId}`)
   }, [])
 
-  let consent = <div className='parent'><InformedConsent consent={() => setMode("survey")} /></div>
   let tutorial = <Tutorial imageFolder="tutorialSlides" numSlides={29} canSkip={12} startGame={() => { startGame() }} />
-  let puzzleManager = <PuzzleManager studyMode={studyMode} files={files} pid={pid} postSurvey={addPuzzleSurvey} questions={questions} />
+  let puzzleManager = <PuzzleManager studyMode={studyMode} files={files} pid={pid} />
 
   let startGame = () => {
     setMode("puzzle")
-  }
-
-  let submitInitalSurvey = (logicPuz, gridPuzz) => {
-    setMode("tutorial");
-    addSubject(logicPuz, gridPuzz)
   }
 
   const url = Linking.useURL();
@@ -102,27 +92,14 @@ export default function App() {
       )}`
     );
 
-
-    mode = "puzzle"
-    if (mode == "consent") {
-      return (consent)
-    } else if (mode == "survey") {
-      return (
-
-        <InitialSurvey postAnswers={submitInitalSurvey} />
-      )
-    } else if (mode == "tutorial") {
+    if (mode == "tutorial") {
       return (<div className='parent'>{tutorial}</div>)
     } else {
       return (<div className='parent'>
-        <div className='codeBanner'>
-          <div>
-            Your completion code is CKKCGFDC<br />
-            You may enter this at anytime
-          </div>
-
-        </div>
-        {puzzleManager}</div>)
+        <UserContext value={userId}>
+          {puzzleManager}
+        </UserContext>
+      </div>)
     }
 
   } else {

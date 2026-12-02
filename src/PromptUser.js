@@ -149,7 +149,7 @@ const relevantPrompts = (setQuestion, setMode, setIsOpen, puzzle, grid, hints) =
  * @param onIdle - function to notify user when idle timeout is close
  * @param idleTime - number of seconds to wait before user is logged out
  */
-export default UsePrompts = ({ instanceId, startTime, studyMode, puzzle, grid, hints, displayPrompts, idleTime = 10 }) => {
+let UsePrompts = ({ instanceId, startTime, studyMode, puzzle, grid, hints, displayPrompts, idleTime = 10 }) => {
     const idleTimeout = 1000 * idleTime;
     const [isIdle, setIdle] = useState(false)
     let [isOpen, setIsOpen] = useState(false);
@@ -178,3 +178,5 @@ export default UsePrompts = ({ instanceId, startTime, studyMode, puzzle, grid, h
     return <CustomPrompt question={question} isOpen={isOpen} setIsOpen={setIsOpen} mode={mode} setMode={setMode} puzzle={puzzle} promptStart={promptStart} puzzleStart={startTime} instanceId={instanceId} />
 
 }
+
+export default UsePrompts;

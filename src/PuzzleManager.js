@@ -16,7 +16,7 @@ function showRecordedScreen(setContent, i, files, setDoneWithPuzzle) {
     setContent(<ResponseRecorded goToNextPuzzle={() => { setDoneWithPuzzle(false) }} morePuzzles={() => { return files.length - (i + 1) }} />)
 }
 
-export default PuzzleManager = ({ files, pid, postSurvey, questions, studyMode }) => {
+let PuzzleManager = ({ files, pid, postSurvey, questions, studyMode }) => {
     let [i, setI] = useState(0);
     let [file, setFile] = useState(files[i])
     let [doneWithPuzzle, setDoneWithPuzzle] = useState(false);
@@ -43,3 +43,5 @@ export default PuzzleManager = ({ files, pid, postSurvey, questions, studyMode }
     }
 
 }
+
+export default PuzzleManager;

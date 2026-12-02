@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
+import { addButtonPress } from './Firestore/sendData';
 import Hints from "./Hints";
 import PuzzleGrid, { checkSolution, clearPuzzle, createPuzzle, puzzleToString, recordPuzzle } from './PuzzleUtils';
 import StateSelector from "./StateSelector";
 import { usePyodide } from './usePyodide';
-import { addButtonPress } from './Firestore/sendData';
 
-export default TacticsPuzzle = ({ mainP, mainGridState, time, studyMode = "PERMANENT", struggling, setStruggling, helpRequested, setHelpRequested}) => {
+let TacticsPuzzle = ({ mainP, mainGridState, time, studyMode = "PERMANENT", struggling, setStruggling, helpRequested, setHelpRequested }) => {
     let tacticsSolved = []
     let [select, setSelect] = useState("O");
     let [strikes, setStrikes] = useState([]);
@@ -37,22 +37,22 @@ export default TacticsPuzzle = ({ mainP, mainGridState, time, studyMode = "PERMA
                     console.log("no pyodide...")
                     return
                 }
-                mainPuzzleGridStr = puzzleToString(mainGridState)
+                let mainPuzzleGridStr = puzzleToString(mainGridState)
                 try {
                     await pyodide.runPythonAsync(`
                         from pyodide.http import pyfetch
-                        response = await pyfetch("../assets/logic_solver.py")
+                        response = await pyfetch("logic_solver.py")
                         with open("logic_solver.py", "wb") as f:
                             f.write(await response.bytes())
                     `)
-                    logic_solver = pyodide.pyimport("logic_solver");
+                    let logic_solver = pyodide.pyimport("logic_solver");
 
                     const getAvailableTactics = logic_solver.get_available_tactics
                     const genTacticPuzzle = logic_solver.gen_tactic_puzzle
 
                     let tactics = Array.from(getAvailableTactics(mainPuzzleGridStr, JSON.stringify(categories), JSON.stringify(mainP.hint_grammar)));
-                    chosenTactic = null
-                    for (tactic of tactics) {
+                    let chosenTactic = null
+                    for (let tactic of tactics) {
                         if (!tacticsSolved.includes(tactic)) {
                             chosenTactic = tactic
                             break
@@ -71,7 +71,7 @@ export default TacticsPuzzle = ({ mainP, mainGridState, time, studyMode = "PERMA
                         setHelpRequested(false)
                         setP(null)
                         setCurrentTactic(chosenTactic)
-                        tactic_puzzle = JSON.parse(genTacticPuzzle(chosenTactic))
+                        let tactic_puzzle = JSON.parse(genTacticPuzzle(chosenTactic))
                         setP(createPuzzle(tactic_puzzle));
                         console.log("CURR STATE")
                         console.log(tactic_puzzle.curr_state)
@@ -92,35 +92,35 @@ export default TacticsPuzzle = ({ mainP, mainGridState, time, studyMode = "PERMA
     // If there are any errors in the puzzle state, select a tactic that would correct the error (if exists)
     // Otherwise, select the next easiest tactic (preferring one that has not already been solved), according to the puzzle with incorrect marks removed and cross-outs applied.
     // Record which tactic problems are supplied when, as well as the clicks on the tactics problems. 
-    
+
     if (studyMode != "NONE") {
         if (studyMode == "PERMANENT" || (studyMode != "REQUESTED" && struggling) || helpRequested) {
             if (!p || gridState.length == 0 || gridState[0].length == 0) {
                 return (
-                <div className='tacticsSidebar'>
-                    <h2>Mini Puzzle</h2>
-                    ...Loading
-                </div>)
+                    <div className='tacticsSidebar'>
+                        <h2>Mini Puzzle</h2>
+                        ...Loading
+                    </div>)
             } else {
                 return (
-                <div className='tacticsSidebar'>
-                    <h2>Mini Puzzle</h2>
-                    <p>Fill in as many cells as you can (the grid may not be complete).</p>
-                    <p><i><b>Warning: </b>This puzzle may change or disappear when changes are made to the main puzzle showing your new knowledge.</i></p>
-                    <Hints hints={p.hints} time={time} setStrikes={setStrikes} strikes={strikes} instanceId={instanceId} />
-                    <PuzzleGrid puzzleName={"tactics"} select={select} puzzle={gridState} setPuzzle={setGridState} instanceId={instanceId} setInstanceId={setInstanceId} p={p} time={time} />
-                    <h3>Select Mark</h3>
-                    <StateSelector selected={select} setSelect={setSelect} />
-                    <button onClick={() => clearPuzzle(gridState, setGridState, strikes, setStrikes, instanceId, time)}>Clear Grid</button>
-                    <button onClick={() => checkSolution(gridState, p.solutionString, p.tacticSolution, setStruggling, setHelpRequested, setCurrentTactic)}>Check Solution</button>
-                </div>);
+                    <div className='tacticsSidebar'>
+                        <h2>Mini Puzzle</h2>
+                        <p>Fill in as many cells as you can (the grid may not be complete).</p>
+                        <p><i><b>Warning: </b>This puzzle may change or disappear when changes are made to the main puzzle showing your new knowledge.</i></p>
+                        <Hints hints={p.hints} time={time} setStrikes={setStrikes} strikes={strikes} instanceId={instanceId} />
+                        <PuzzleGrid puzzleName={"tactics"} select={select} puzzle={gridState} setPuzzle={setGridState} instanceId={instanceId} setInstanceId={setInstanceId} p={p} time={time} />
+                        <h3>Select Mark</h3>
+                        <StateSelector selected={select} setSelect={setSelect} />
+                        <button onClick={() => clearPuzzle(gridState, setGridState, strikes, setStrikes, instanceId, time)}>Clear Grid</button>
+                        <button onClick={() => checkSolution(gridState, p.solutionString, p.tacticSolution, setStruggling, setHelpRequested, setCurrentTactic)}>Check Solution</button>
+                    </div>);
             }
         } else if (studyMode == "REQUESTED") {
             return (
-            <div className='tacticsSidebar'>
-                <br />
-                <button className="helpButton" onClick={() => {setHelpRequested(true); addButtonPress(instanceId, time, "request_help")}}>Request Help</button>
-            </div>)
+                <div className='tacticsSidebar'>
+                    <br />
+                    <button className="helpButton" onClick={() => { setHelpRequested(true); addButtonPress(instanceId, time, "request_help") }}>Request Help</button>
+                </div>)
         } else {
             return (
                 <div className='tacticsSidebar'>
@@ -130,3 +130,5 @@ export default TacticsPuzzle = ({ mainP, mainGridState, time, studyMode = "PERMA
         }
     }
 }
+
+export default TacticsPuzzle;
