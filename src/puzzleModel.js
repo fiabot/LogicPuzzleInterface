@@ -1,10 +1,10 @@
 export default class PuzzleModel {
-    constructor(categories, hints, hint_grammar, solutionString, num, tacticSolution){
+    constructor(categories, hints, hint_grammar, solutionString, pid, tacticSolution){
         this.categories = categories; 
         this.numEnt = categories[0].entities.length 
         this.solutionString = solutionString
         this.tacticSolution = tacticSolution
-        this.num = num
+        this.pid = pid
 
         this.leftRight = []
         for(let i = 0; i < this.categories.length - 1; i ++){

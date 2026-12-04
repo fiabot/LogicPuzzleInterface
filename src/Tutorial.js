@@ -7,7 +7,7 @@ let Tutorial = ({ imageFolder, numSlides, canSkip, startGame }) => {
     let [startTime, setStartTime] = useState(null); 
 
 
-    useEffect(() => {setTime(new Date())}, []);
+    useEffect(() => {setStartTime(new Date())}, []);
 
     let sendInfo = () => {
         setTutorialInfo(new Date() - startTime, idx)

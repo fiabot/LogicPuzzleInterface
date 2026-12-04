@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from 'react';
 import { UserContext } from './Context';
-import { addButtonPress } from './Firestore/sendData';
+import { addButtonPress, savePuzzle } from './API/SendToApi';
 import Hints from "./Hints";
 import PuzzleGrid, { checkSolution, clearPuzzle, createPuzzle, puzzleToString, recordPuzzle } from './PuzzleUtils';
 import StateSelector from "./StateSelector";
@@ -74,6 +74,8 @@ let TacticsPuzzle = ({ mainP, mainGridState, startTime, studyMode = "PERMANENT",
                         setP(null)
                         setCurrentTactic(chosenTactic)
                         let tactic_puzzle = JSON.parse(genTacticPuzzle(chosenTactic))
+                        let pid = savePuzzle(tactic_puzzle)
+                        tactic_puzzle["pid"] = pid
                         setP(createPuzzle(tactic_puzzle));
                         console.log("CURR STATE")
                         console.log(tactic_puzzle.curr_state)

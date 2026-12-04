@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Cell from "./Cell";
 
-let SubGrid = ({ puzzleName, puzzle, setPuzzle, row, col, numRows, numCols, cells, topCat = null, leftCat = null, select = "*" }) => {
+let SubGrid = ({ puzzle, setPuzzle, row, col, numRows, numCols, topCat = null, leftCat = null, select = "*" }) => {
 
     // displayGrid.push(<div style={{ gridRow: displayRowIdx, gridColumn: displayColIdx }}><span className="leftCategoryText">{leftCategories[row]}</span></div>)
 
@@ -45,7 +45,7 @@ let SubGrid = ({ puzzleName, puzzle, setPuzzle, row, col, numRows, numCols, cell
         for (let j = 0; j < numCols; j++) {
             displayGrid.push(
                 <div className="cellContainer" style={{ gridRow: displayRowIdx, gridColumn: displayColIdx }} key={`${i}, ${j}`}>
-                    <Cell puzzleName={puzzleName} puzzle={puzzle} setPuzzle={setPuzzle} subGridRow={row} subGridCol={col} row={i} col={j} mousedown={mousedown} select={select} />
+                    <Cell puzzle={puzzle} setPuzzle={setPuzzle} subGridRow={row} subGridCol={col} row={i} col={j} mousedown={mousedown} select={select} />
                 </div>
             );
             displayColIdx++;
@@ -62,23 +62,6 @@ let SubGrid = ({ puzzleName, puzzle, setPuzzle, row, col, numRows, numCols, cell
         </div>);
 
 
-}
-
-function initializeSubGrid(numRows, numCols) {
-    let subgrid = []
-    for (let i = 0; i < numRows; i++) {
-        subgrid[i] = [];
-        for (
-            let j = 0;
-            j < numCols;
-            j++
-        ) {
-            let [state, setState] = useState("*")
-            subgrid[i][j] = { state: state, setState: setState };
-        }
-    }
-
-    return subgrid;
 }
 
 export default SubGrid;

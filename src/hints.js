@@ -1,9 +1,8 @@
-import { useContext, useEffect, useState } from "react"
+import { useContext } from "react"
 import { addHintToggle } from "./Firestore/sendData"
 import { UserContext } from "./Context"
 
 let recordHint = (userId, startTime, hint, strikes, i, instanceId) =>{
-    let newTime = new Date()
     addHintToggle(userId, instanceId, startTime, hint, strikes[i])
 }
 

@@ -3289,6 +3289,6 @@ def gen_tactic_puzzle(tactic_name):
                 "categories": jscats,
                 "hints": jshints,
                 "hint_grammar": jsgrammar,
-                "id": f"tactic_{tactic_name}"
+                "tactic": tactic_name
             }
             return json.dumps(jsdata)

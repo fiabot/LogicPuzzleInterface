@@ -1,9 +1,9 @@
 
-const states = ["*", "O", "X", "!", "?"]
+// const states = ["*", "O", "X", "!", "?"]
 
 let toggleState = (puzzle, setPuzzle, select, subGridRow, subGridCol, row, col) => {
-    updatedPuzzle = JSON.parse(JSON.stringify(puzzle));
-    s = puzzle[subGridRow][subGridCol][row][col]
+    let updatedPuzzle = JSON.parse(JSON.stringify(puzzle));
+    let s = puzzle[subGridRow][subGridCol][row][col]
     if (s == select) {
         updatedPuzzle[subGridRow][subGridCol][row][col] = "*"
     } else {
@@ -13,7 +13,7 @@ let toggleState = (puzzle, setPuzzle, select, subGridRow, subGridCol, row, col) 
     setPuzzle(updatedPuzzle)
 }
 
-let Cell = ({ puzzleName, puzzle, setPuzzle, subGridRow, subGridCol, row, col, mousedown = false, topText = "", leftText = "", select = "*" }) => {
+let Cell = ({ puzzle, setPuzzle, subGridRow, subGridCol, row, col, mousedown = false, select = "*" }) => {
 
     let className = "";
     let text = ""

@@ -6,6 +6,7 @@ const ADD_SUBJECT = API_URL + "/add_subject"
 const ADD_TUTORIAL = API_URL + "/add_tutorial"
 const ADD_GAME_PLAY_INSTANCE = API_URL + "/add_game_play_instance"
 const ADD_EVENT = API_URL + "/add_event"
+const ADD_PUZZLE = API_URL + "/add_puzzle"
 
 
 const handleRes = (res) => {
@@ -21,5 +22,5 @@ const api = _axios.create({ credentials: false });
 api.interceptors.request.use(handleRes, handleErr);
 api.interceptors.response.use(handleRes, handleErr);
 
-export { ADD_EVENT, ADD_GAME_PLAY_INSTANCE, ADD_SUBJECT, ADD_TUTORIAL, api, API_URL };
+export { ADD_EVENT, ADD_GAME_PLAY_INSTANCE, ADD_SUBJECT, ADD_TUTORIAL, ADD_PUZZLE, api, API_URL };
 

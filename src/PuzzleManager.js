@@ -1,22 +1,7 @@
 import { useEffect, useState } from "react";
 import Puzzle from "./Puzzle";
-import ResponseRecorded from "./ResponseRecorded";
-import Survey from "./survey";
 
-function startSurvey(instanceId, i, setI, setContent, files, postSurvey, questions) {
-    setContent(<Survey instanceId={instanceId} questions={questions} submit={(responses) => {
-        postSurvey(puzzle, responses)
-        showRecordedScreen(setContent, i, setI, files, postSurvey, questions)
-    }} />);
-    setI(i + 1)
-}
-
-
-function showRecordedScreen(setContent, i, files, setDoneWithPuzzle) {
-    setContent(<ResponseRecorded goToNextPuzzle={() => { setDoneWithPuzzle(false) }} morePuzzles={() => { return files.length - (i + 1) }} />)
-}
-
-let PuzzleManager = ({ files, pid, postSurvey, questions, studyMode }) => {
+let PuzzleManager = ({ files, studyMode }) => {
     let [i, setI] = useState(0);
     let [file, setFile] = useState(files[i])
     let [doneWithPuzzle, setDoneWithPuzzle] = useState(false);

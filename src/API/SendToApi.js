@@ -1,24 +1,20 @@
-import { ADD_EVENT, ADD_GAME_PLAY_INSTANCE, ADD_SUBJECT, api } from './config'
+import { ADD_EVENT, ADD_GAME_PLAY_INSTANCE, ADD_PUZZLE, ADD_SUBJECT, api } from './config'
 
 let DEBUG = true
 
-const userId = null
-
-
-export const addSubject = async (userId, studyMode) => {
-    console.log(`Log add subject ${userId}`)
+export const addSubject = async (studyMode) => {
+    console.log(`Log add subject for mode ${studyMode}`)
     if (DEBUG) {
         return
     }
 
     let response = await api.post(ADD_SUBJECT, {
-        userId: userId,
         studyMode: studyMode,
     })
 
     console.log("Response: ", response)
 
-    return response
+    return response["data"]["data"]["db_id"]
 }
 
 export const createGamePlayInstance = async (userId, pid, startTime) => {
@@ -34,7 +30,12 @@ export const createGamePlayInstance = async (userId, pid, startTime) => {
         startTime: time,
     });
     console.log("Response: ", response)
-    return response
+    return response["data"]["data"]["db_id"]
+}
+
+export const savePuzzle = async(puzzle_data) => {
+    let response = await api.post(ADD_PUZZLE, puzzle_data)
+    return response["data"]["data"]["db_id"]
 }
 
 export const addCellChange = async (userId, instanceId, startTime, puzzleState, correct, incorrect, solved) => {
@@ -57,7 +58,7 @@ export const addCellChange = async (userId, instanceId, startTime, puzzleState, 
         }
     })
     console.log("Response: ", response)
-    return response
+    return response["data"]["data"]["idx"]
 }
 
 export const addStrugglingToggle = async (userId, instanceId, startTime, struggling) => {
@@ -77,7 +78,7 @@ export const addStrugglingToggle = async (userId, instanceId, startTime, struggl
         }
     })
     console.log("Response: ", response)
-    return response
+    return response["data"]["data"]["idx"]
 }
 
 export const addHintToggle = async (userId, instanceId, startTime, hint, striked) => {
@@ -98,7 +99,7 @@ export const addHintToggle = async (userId, instanceId, startTime, hint, striked
         }
     })
     console.log("Response: ", response)
-    return response
+    return response["data"]["data"]["idx"]
 }
 
 export const addButtonPress = async (userId, instanceId, startTime, button) => {
@@ -118,5 +119,5 @@ export const addButtonPress = async (userId, instanceId, startTime, button) => {
         }
     })
     console.log("Response: ", response)
-    return response
+    return response["data"]["data"]["idx"]
 }

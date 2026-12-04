@@ -17,18 +17,6 @@ function shuffleArray(array) {
   }
 }
 
-function createPuzzle(data, setPuzzle) {
-  console.log(data)
-  let categories = []
-  for (cat in data.categories) {
-    cat = data.categories[cat]
-    categories.push(new Category(cat.name, cat.entities))
-  }
-
-  setPuzzle(new PuzzleModel(categories, data.hints, data.solution))
-
-}
-
 function getFiles() {
 
   let columns = [0, 1, 3, 5]
@@ -67,11 +55,9 @@ export default function App() {
     let files = ["puzzles/hub.json"]
     setFiles(files)
 
-    const queryString = window.location.search
-    const params = new URLSearchParams(queryString)
-    setUserId(params.get("userId"))
-    addSubject(params.get("userId"), study_modes[mode_i])
-    console.log(`User ID: ${params.get("userId")}`)
+    let db_id = addSubject(study_modes[mode_i])
+    setUserId(db_id)
+    console.log(`User ID: ${db_id}`)
   }, [])
 
   let tutorial = <Tutorial imageFolder="tutorialSlides" numSlides={29} canSkip={12} startGame={() => { startGame() }} />

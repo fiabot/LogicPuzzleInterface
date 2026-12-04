@@ -6,7 +6,7 @@ import { addReflection } from "./Firestore/sendData"
 const puzzleToString = (puzzle) => {
     str = ""
     for (let row = 0; row < puzzle.length; row++) {
-        str += rowToString(puzzle[row], isFirst = row == 0)
+        str += rowToString(puzzle[row])
     }
     return str
 }

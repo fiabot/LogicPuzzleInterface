@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import MainPuzzle from "./MainPuzzle";
 import { loadPuzzle } from "./PuzzleUtils";
 import TacticsPuzzle from "./TacticsPuzzle";
@@ -8,10 +8,13 @@ let Puzzle = ({ file, studyMode = "PERMANENT", finish }) => {
     let [mainGridState, setMainGridState] = useState([[]])
     let [struggling, setStruggling] = useState(false)
     let [helpRequested, setHelpRequested] = useState(false)
+    let [startTime, setStartTime] = useState(null)
     if (file && !mainP) {
         loadPuzzle(file, setMainP)
     }
-    let startTime = new Date()
+    useEffect(() => {
+        setStartTime(new Date())
+    }, [])
     let timeout = 10
     return (
         <div className="puzzleArea">

@@ -32,7 +32,7 @@ function initializeSubGrid(numRows, numCols) {
     return subgrid
 }
 
-const rowToString = (row, isFirst = false) => {
+const rowToString = (row) => {
     if (!row || !row[0]) {
         return ""
     }
@@ -67,7 +67,7 @@ export const puzzleToString = (puzzle) => {
     }
     let str = ""
     for (let row = 0; row < puzzle.length; row++) {
-        str += rowToString(puzzle[row], row == 0)
+        str += rowToString(puzzle[row])
     }
     return str
 }
@@ -102,7 +102,7 @@ const amountCorrect = (gameState, solution) => {
 }
 
 export const checkSolution = (puzzle, solution, tacticSolution, setStruggling, setHelpRequested, setCurrentTactic) => {
-    gameState = puzzleToString(puzzle)
+    let gameState = puzzleToString(puzzle)
     if (gameState.length != solution.length) {
         console.log("Incorrect formatting for puzzle")
         console.log(gameState)
@@ -144,7 +144,7 @@ export const checkSolution = (puzzle, solution, tacticSolution, setStruggling, s
 }
 
 const isSolved = (gameState, solution) => {
-    let [correct, incorrect, total] = amountCorrect(gameState, solution)
+    let [_0, incorrect, _1] = amountCorrect(gameState, solution)
 
     if (gameState.length != solution.length) {
         console.log("Incorrect formatting for puzzle")
@@ -184,9 +184,9 @@ export const recordStruggling = (userId, startTime, struggling, instanceId) => {
 
 export const clearPuzzle = (userId, puzzle, setPuzzle, strikes, setStrikes, instanceId, startTime) => {
     addButtonPress(userId, instanceId, startTime, "clear")
-    updatePuzzle = JSON.parse(JSON.stringify(puzzle));
-    for (row of updatePuzzle) {
-        for (subgrid of row) {
+    let updatePuzzle = JSON.parse(JSON.stringify(puzzle));
+    for (let row of updatePuzzle) {
+        for (let subgrid of row) {
             for (let i = 0; i < subgrid.length; i++) {
                 for (
                     let j = 0;
@@ -200,7 +200,7 @@ export const clearPuzzle = (userId, puzzle, setPuzzle, strikes, setStrikes, inst
 
     }
     let newStrikes = []
-    for (i in strikes) {
+    for (let _ in strikes) {
         newStrikes.push(false);
     }
 
@@ -274,17 +274,12 @@ export const recordAndSubmit = (userId, instanceId, startTime, finish) => {
 let PuzzleGrid = ({ puzzleName, puzzle, setPuzzle, select, setInstanceId, p, startTime }) => {
     let displayGrid = [];
     let displayRowIdx = 1;
-    let [isCorrect, setCorrect] = useState(false);
     let userId = useContext(UserContext)
-
-    let getCurGrid = () => {
-        return stateGridToArray(p, puzzle)
-    }
 
     useEffect(() => {
         async function fetchData() {
             // You can await here
-            createGamePlayInstance(userId, p.num, startTime).then((data) => { setInstanceId(data); })
+            createGamePlayInstance(userId, p.pid, startTime).then((db_id) => { setInstanceId(db_id); })
         } fetchData()
     }, [p]);
 
@@ -303,7 +298,7 @@ let PuzzleGrid = ({ puzzleName, puzzle, setPuzzle, select, setInstanceId, p, sta
             if (col == 0) {
                 leftCat = p.topBottom[row]
             }
-            displayGrid.push(<div style={{ gridRow: displayRowIdx, gridColumn: displayColIdx }} key={row + "," + col}><SubGrid puzzleName={puzzleName} puzzle={puzzle} setPuzzle={setPuzzle} row={row} col={col} numCols={p.numEnt} numRows={p.numEnt} cells={subgrid} select={select} topCat={topCat} leftCat={leftCat} /></div>);
+            displayGrid.push(<div style={{ gridRow: displayRowIdx, gridColumn: displayColIdx }} key={row + "," + col}><SubGrid puzzle={puzzle} setPuzzle={setPuzzle} row={row} col={col} numCols={p.numEnt} numRows={p.numEnt} select={select} topCat={topCat} leftCat={leftCat} /></div>);
             displayColIdx++;
         }
         rowLength--;
