@@ -15,7 +15,7 @@ let Puzzle = ({ file, studyMode = "PERMANENT", finish }) => {
     useEffect(() => {
         setStartTime(new Date())
     }, [])
-    let timeout = 10
+    let timeout = 30
     return (
         <div className="puzzleArea">
             <MainPuzzle p={mainP} gridState={mainGridState} setGridState={setMainGridState} startTime={startTime} timeout={timeout} studyMode={studyMode} finish={finish} struggling={struggling} setStruggling={setStruggling} setHelpRequested={setHelpRequested} />
