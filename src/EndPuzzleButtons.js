@@ -1,15 +1,11 @@
 import Popup from 'reactjs-popup';
 import { useEffect, useState, useMemo, useContext } from 'react';
-import { addButtonPress } from './Firestore/sendData';
+import { addButtonPress } from './API/SendToApi';
 import { UserContext } from './Context';
 
 
-let CorrectPop = ({isCorrect, time}) => {
+let CorrectPop = ({isCorrect}) => {
     let text = ""
-    let retry = ""
-    let clear = ""
-    let newTime = new Date()
-    let ms = newTime - time 
     if (isCorrect()) {
         text = "You have correctly solved this puzzle"
     } else {
@@ -21,14 +17,12 @@ let CorrectPop = ({isCorrect, time}) => {
     </div>)
 };
 
-let FinishButtons = ({ giveUp, isCorrect, clearPuzzle, puzzle, finish,instanceId, time}) => {
+let FinishButtons = ({ giveUp, isCorrect, clearPuzzle, puzzle, finish,instanceId, startTime}) => {
     let userId = useContext(UserContext)
 
     let checkSolution = () => {
-
-        let newTime = new Date()
-        let ms = newTime - time 
-        addButtonPress(userId, instanceId, ms, "check"); 
+ 
+        addButtonPress(userId, instanceId, startTime, "check"); 
         setShowPopup(true)}
 
     
@@ -46,7 +40,7 @@ let FinishButtons = ({ giveUp, isCorrect, clearPuzzle, puzzle, finish,instanceId
     //let popup = (<div>{CorrectPop(isCorrect, finish, clearPuzzle, resetButtons)}</div>)
     
 
-    let pop = <div><CorrectPop time={time} isCorrect={isCorrect} finish={finish} clearPuzzle = {clearPuzzle} instanceId={instanceId} close={() => {resetButtons()}}/></div>
+    let pop = <div><CorrectPop startTime={startTime} isCorrect={isCorrect} finish={finish} clearPuzzle = {clearPuzzle} instanceId={instanceId} close={() => {resetButtons()}}/></div>
 
 
     /*let showpop = function(){

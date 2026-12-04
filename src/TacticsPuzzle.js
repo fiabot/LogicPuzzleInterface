@@ -1,12 +1,12 @@
 import { useContext, useEffect, useState } from 'react';
+import { UserContext } from './Context';
 import { addButtonPress } from './Firestore/sendData';
 import Hints from "./Hints";
 import PuzzleGrid, { checkSolution, clearPuzzle, createPuzzle, puzzleToString, recordPuzzle } from './PuzzleUtils';
 import StateSelector from "./StateSelector";
 import { usePyodide } from './usePyodide';
-import { UserContext } from './Context';
 
-let TacticsPuzzle = ({ mainP, mainGridState, time, studyMode = "PERMANENT", struggling, setStruggling, helpRequested, setHelpRequested }) => {
+let TacticsPuzzle = ({ mainP, mainGridState, startTime, studyMode = "PERMANENT", struggling, setStruggling, helpRequested, setHelpRequested }) => {
     let tacticsSolved = []
     let [select, setSelect] = useState("O");
     let [strikes, setStrikes] = useState([]);
@@ -20,7 +20,7 @@ let TacticsPuzzle = ({ mainP, mainGridState, time, studyMode = "PERMANENT", stru
     useEffect(() => {
         if (p && gridState.length > 0 && gridState[0].length > 0) {
             // run something every time something changes
-            recordPuzzle(userId, gridState, p.solutionString, time, instanceId)
+            recordPuzzle(userId, gridState, p.solutionString, startTime, instanceId)
         }
     }, [gridState]);
 
@@ -109,11 +109,11 @@ let TacticsPuzzle = ({ mainP, mainGridState, time, studyMode = "PERMANENT", stru
                         <h2>Mini Puzzle</h2>
                         <p>Fill in as many cells as you can (the grid may not be complete).</p>
                         <p><i><b>Warning: </b>This puzzle may change or disappear when changes are made to the main puzzle showing your new knowledge.</i></p>
-                        <Hints hints={p.hints} time={time} setStrikes={setStrikes} strikes={strikes} instanceId={instanceId} />
-                        <PuzzleGrid puzzleName={"tactics"} select={select} puzzle={gridState} setPuzzle={setGridState} instanceId={instanceId} setInstanceId={setInstanceId} p={p} time={time} />
+                        <Hints hints={p.hints} startTime={startTime} setStrikes={setStrikes} strikes={strikes} instanceId={instanceId} />
+                        <PuzzleGrid puzzleName={"tactics"} select={select} puzzle={gridState} setPuzzle={setGridState} setInstanceId={setInstanceId} p={p} startTime={startTime} />
                         <h3>Select Mark</h3>
                         <StateSelector selected={select} setSelect={setSelect} />
-                        <button onClick={() => clearPuzzle(userId, gridState, setGridState, strikes, setStrikes, instanceId, time)}>Clear Grid</button>
+                        <button onClick={() => clearPuzzle(userId, gridState, setGridState, strikes, setStrikes, instanceId, startTime)}>Clear Grid</button>
                         <button onClick={() => checkSolution(gridState, p.solutionString, p.tacticSolution, setStruggling, setHelpRequested, setCurrentTactic)}>Check Solution</button>
                     </div>);
             }
@@ -121,7 +121,7 @@ let TacticsPuzzle = ({ mainP, mainGridState, time, studyMode = "PERMANENT", stru
             return (
                 <div className='tacticsSidebar'>
                     <br />
-                    <button className="helpButton" onClick={() => { setHelpRequested(true); addButtonPress(userId, instanceId, time, "request_help") }}>Request Help</button>
+                    <button className="helpButton" onClick={() => { setHelpRequested(true); addButtonPress(userId, instanceId, startTime, "request_help") }}>Request Help</button>
                 </div>)
         } else {
             return (

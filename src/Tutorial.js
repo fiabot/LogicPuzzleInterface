@@ -4,13 +4,13 @@ import { setTutorialInfo } from "./Firestore/sendData";
 let Tutorial = ({ imageFolder, numSlides, canSkip, startGame }) => {
     let [idx, setIdx] = useState(1);
     let [proceed, setProceed] = useState("");
-    let [time, setTime] = useState(null); 
+    let [startTime, setStartTime] = useState(null); 
 
 
     useEffect(() => {setTime(new Date())}, []);
 
     let sendInfo = () => {
-        setTutorialInfo(new Date() - time, idx)
+        setTutorialInfo(new Date() - startTime, idx)
     }
 
     let increase = () => {

@@ -11,7 +11,6 @@ let toggleState = (puzzle, setPuzzle, select, subGridRow, subGridCol, row, col) 
     }
 
     setPuzzle(updatedPuzzle)
-    // addUserAction(pid, "mark", {cell, mark}, time)
 }
 
 let Cell = ({ puzzleName, puzzle, setPuzzle, subGridRow, subGridCol, row, col, mousedown = false, topText = "", leftText = "", select = "*" }) => {

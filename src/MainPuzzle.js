@@ -5,7 +5,7 @@ import StateSelector from "./StateSelector";
 import { useInterval } from './useInterval';
 import { UserContext } from './Context';
 
-let MainPuzzle = ({ p, gridState, setGridState, time, timeout = 10, finish, studyMode, struggling, setStruggling }) => {
+let MainPuzzle = ({ p, gridState, setGridState, startTime, timeout = 10, finish, studyMode, struggling, setStruggling }) => {
     let [select, setSelect] = useState("O");
     let [strikes, setStrikes] = useState([]);
     let [instanceId, setInstanceId] = useState(null);
@@ -27,7 +27,7 @@ let MainPuzzle = ({ p, gridState, setGridState, time, timeout = 10, finish, stud
         let hasError = false
         // run something every time something changes
         if (p && gridState.length > 0 && gridState[0].length > 0) {
-            let [_0, incorrect, _1] = recordPuzzle(userId, gridState, p.solutionString, time, instanceId)
+            let [_0, incorrect, _1] = recordPuzzle(userId, gridState, p.solutionString, startTime, instanceId)
             if (incorrect > 0) {
                 hasError = true
             }
@@ -41,7 +41,7 @@ let MainPuzzle = ({ p, gridState, setGridState, time, timeout = 10, finish, stud
         if (!struggling) {
             setIdleTime(0);
         }
-        recordStruggling(userId, gridState, time, struggling, instanceId)
+        recordStruggling(userId, startTime, struggling, instanceId)
     }, [struggling])
 
     let disabled = (studyMode == "FORCED" && struggling)
@@ -51,15 +51,15 @@ let MainPuzzle = ({ p, gridState, setGridState, time, timeout = 10, finish, stud
             <p>Fill in the grid!</p>
             <div className="mainPuzzle">
                 <div className="puzzleLeft" >
-                    <PuzzleGrid puzzleName={"main"} puzzle={gridState} setPuzzle={setGridState} select={select} instanceId={instanceId} setInstanceId={setInstanceId} p={p} time={time} />
+                    <PuzzleGrid puzzleName={"main"} puzzle={gridState} setPuzzle={setGridState} select={select} setInstanceId={setInstanceId} p={p} startTime={startTime} />
                     <h3>Select Mark</h3>
                     <StateSelector selected={select} setSelect={setSelect} />
                 </div>
                 <div className="puzzleRight">
-                    <Hints hints={p.hints} time={time} setStrikes={setStrikes} strikes={strikes} instanceId={instanceId} />
-                    <button onClick={() => clearPuzzle(userId, gridState, setGridState, strikes, setStrikes, instanceId, time)}>Clear Grid</button>
+                    <Hints hints={p.hints} startTime={startTime} setStrikes={setStrikes} strikes={strikes} instanceId={instanceId} />
+                    <button onClick={() => clearPuzzle(userId, gridState, setGridState, strikes, setStrikes, instanceId, startTime)}>Clear Grid</button>
                     <br />
-                    <button onClick={() => recordAndSubmit(userId, instanceId, time, finish)}>Finish</button>
+                    <button onClick={() => recordAndSubmit(userId, instanceId, startTime, finish)}>Finish</button>
                     <br />
                 </div>
             </div>

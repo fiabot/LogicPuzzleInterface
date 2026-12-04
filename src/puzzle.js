@@ -11,12 +11,12 @@ let Puzzle = ({ file, studyMode = "PERMANENT", finish }) => {
     if (file && !mainP) {
         loadPuzzle(file, setMainP)
     }
-    let time = new Date()
+    let startTime = new Date()
     let timeout = 10
     return (
         <div className="puzzleArea">
-            <MainPuzzle p={mainP} gridState={mainGridState} setGridState={setMainGridState} time={time} timeout={timeout} studyMode={studyMode} finish={finish} struggling={struggling} setStruggling={setStruggling} setHelpRequested={setHelpRequested} />
-            <TacticsPuzzle mainP={mainP} mainGridState={mainGridState} time={time} studyMode={studyMode} struggling={struggling} setStruggling={setStruggling} helpRequested={helpRequested} setHelpRequested={setHelpRequested} />
+            <MainPuzzle p={mainP} gridState={mainGridState} setGridState={setMainGridState} startTime={startTime} timeout={timeout} studyMode={studyMode} finish={finish} struggling={struggling} setStruggling={setStruggling} setHelpRequested={setHelpRequested} />
+            <TacticsPuzzle mainP={mainP} mainGridState={mainGridState} startTime={startTime} studyMode={studyMode} struggling={struggling} setStruggling={setStruggling} helpRequested={helpRequested} setHelpRequested={setHelpRequested} />
         </div>);
 }
 

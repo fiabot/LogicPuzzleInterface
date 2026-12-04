@@ -166,29 +166,24 @@ const isSolved = (gameState, solution) => {
     }
 }
 
-export const recordPuzzle = (userId, puzzle, solution, time, instanceId) => {
-    let newTime = new Date()
-    let ms = newTime - time
+export const recordPuzzle = (userId, puzzle, solution, startTime, instanceId) => {
     let gridStr = puzzleToString(puzzle)
     let [correct, incorrect, total] = amountCorrect(gridStr, solution)
 
     if (instanceId != null) {
-        addCellChange(userId, instanceId, ms, gridStr, correct, incorrect, isSolved(gridStr, solution));
+        addCellChange(userId, instanceId, startTime, gridStr, correct, incorrect, isSolved(gridStr, solution));
     }
     return [correct, incorrect, total]
 }
 
-export const recordStruggling = (userId, puzzle, time, struggling, instanceId) => {
-    let newTime = new Date()
-    let ms = newTime - time
-    let gridStr = puzzleToString(puzzle)
+export const recordStruggling = (userId, startTime, struggling, instanceId) => {
     if (instanceId != null) {
-        addStrugglingToggle(userId, instanceId, time, struggling);
+        addStrugglingToggle(userId, instanceId, startTime, struggling);
     }
 }
 
-export const clearPuzzle = (userId, puzzle, setPuzzle, strikes, setStrikes, instanceId, time) => {
-    addButtonPress(userId, instanceId, time, "clear")
+export const clearPuzzle = (userId, puzzle, setPuzzle, strikes, setStrikes, instanceId, startTime) => {
+    addButtonPress(userId, instanceId, startTime, "clear")
     updatePuzzle = JSON.parse(JSON.stringify(puzzle));
     for (row of updatePuzzle) {
         for (subgrid of row) {
@@ -269,16 +264,14 @@ export const initializePuzzle = (p) => {
     return puzzle
 }
 
-export const recordAndSubmit = (userId, instanceId, time, finish) => {
+export const recordAndSubmit = (userId, instanceId, startTime, finish) => {
     console.log("FINAL FIN???")
     console.log(finish)
-    let newTime = new Date()
-    let ms = newTime - time
-    addButtonPress(userId, instanceId, ms, "submit");
+    addButtonPress(userId, instanceId, startTime, "submit");
     finish();
 }
 
-let PuzzleGrid = ({ puzzleName, puzzle, setPuzzle, select, instanceId, setInstanceId, p, time }) => {
+let PuzzleGrid = ({ puzzleName, puzzle, setPuzzle, select, setInstanceId, p, startTime }) => {
     let displayGrid = [];
     let displayRowIdx = 1;
     let [isCorrect, setCorrect] = useState(false);
@@ -291,7 +284,7 @@ let PuzzleGrid = ({ puzzleName, puzzle, setPuzzle, select, instanceId, setInstan
     useEffect(() => {
         async function fetchData() {
             // You can await here
-            createGamePlayInstance(userId, p.num).then((data) => { setInstanceId(data); })
+            createGamePlayInstance(userId, p.num, startTime).then((data) => { setInstanceId(data); })
         } fetchData()
     }, [p]);
 

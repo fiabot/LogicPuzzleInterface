@@ -2,16 +2,13 @@ import { useContext, useEffect, useState } from "react"
 import { addHintToggle } from "./Firestore/sendData"
 import { UserContext } from "./Context"
 
-let recordHint = (userId, time, hint, strikes, i, instanceId) =>{
+let recordHint = (userId, startTime, hint, strikes, i, instanceId) =>{
     let newTime = new Date()
-    let ms = newTime - time 
-    // addUserAction("strikeHint", hint, strikes[i], ms)
-    //console.log("The hint '" + hint + "' was set to '" + strikes[i] + "' at time '" + ms +"'" )
-    addHintToggle(userId, instanceId, ms, hint, strikes[i])
+    addHintToggle(userId, instanceId, startTime, hint, strikes[i])
 }
 
 
-let Hints = ({hints, time, strikes, setStrikes, instanceId}) => {
+let Hints = ({hints, startTime, strikes, setStrikes, instanceId}) => {
     let userId = useContext(UserContext)
     let toggleStrike = (idx) => {
         const nextStrikes= strikes.map((c, i) => {
@@ -38,9 +35,9 @@ let Hints = ({hints, time, strikes, setStrikes, instanceId}) => {
         
 
         if (strike){
-            return ( <li className="hint strikedText" key={hint} onClick = {() => {recordHint(userId, time, hint, strikes, idx, instanceId); toggleStrike(idx)}}>{hint}</li>); 
+            return ( <li className="hint strikedText" key={hint} onClick = {() => {recordHint(userId, startTime, hint, strikes, idx, instanceId); toggleStrike(idx)}}>{hint}</li>); 
         }else{
-            return ( <li className="hint" key={hint} onClick = {() => { recordHint(userId, time, hint, strikes, idx, instanceId);toggleStrike(idx)}}>{hint}</li>); 
+            return ( <li className="hint" key={hint} onClick = {() => { recordHint(userId, startTime, hint, strikes, idx, instanceId);toggleStrike(idx)}}>{hint}</li>); 
         }
     }
 
