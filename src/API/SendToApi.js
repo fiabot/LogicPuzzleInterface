@@ -2,13 +2,14 @@ import { ADD_EVENT, ADD_GAME_PLAY_INSTANCE, ADD_PUZZLE, ADD_SUBJECT, api } from 
 
 let DEBUG = true
 
-export const addSubject = async (studyMode) => {
+export const addSubject = async (userId, studyMode) => {
     console.log(`Log add subject for mode ${studyMode}`)
     if (DEBUG) {
         return
     }
 
     let response = await api.post(ADD_SUBJECT, {
+        userId: userId,
         studyMode: studyMode,
     })
 
@@ -33,7 +34,7 @@ export const createGamePlayInstance = async (userId, pid, startTime) => {
     return response["data"]["data"]["db_id"]
 }
 
-export const savePuzzle = async(puzzle_data) => {
+export const savePuzzle = async (puzzle_data) => {
     let response = await api.post(ADD_PUZZLE, puzzle_data)
     return response["data"]["data"]["db_id"]
 }

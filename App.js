@@ -55,9 +55,11 @@ export default function App() {
     let files = ["puzzles/hub.json"]
     setFiles(files)
 
-    let db_id = addSubject(study_modes[mode_i])
-    setUserId(db_id)
-    console.log(`User ID: ${db_id}`)
+    const queryString = window.location.search
+    const params = new URLSearchParams(queryString)
+    setUserId(params.get("userId"))
+    console.log(`User ID: ${params.get("userId")}`)
+    addSubject(params.get("userId"), study_modes[mode_i])
   }, [])
 
   let tutorial = <Tutorial imageFolder="tutorialSlides" numSlides={29} canSkip={12} startGame={() => { startGame() }} />
