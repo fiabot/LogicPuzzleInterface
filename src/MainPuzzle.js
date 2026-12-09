@@ -13,7 +13,7 @@ let MainPuzzle = ({ p, gridState, setGridState, instanceId, setInstanceId, start
     useInterval(() => {
         // Your custom logic here
         setIdleTime(idleTime + 1);
-        if (idleTime > timeout) {
+        if (idleTime > timeout && (!struggling || tacticSolved)) {
             setStruggling(true);
             setTacticSolved(false);
             console.log("set tactic solved based on idle time")
@@ -40,12 +40,14 @@ let MainPuzzle = ({ p, gridState, setGridState, instanceId, setInstanceId, start
     }, [gridState]);
     useEffect(() => {
         if (!struggling) {
+            console.log("reset idle time - struggling")
             setIdleTime(0);
         }
         recordStruggling(userId, startTime, struggling, instanceId)
     }, [struggling])
     useEffect(() => {
         if (tacticSolved) {
+            console.log("reset idle time - tacticSolved")
             setIdleTime(0);
         }
     }, [tacticSolved])
