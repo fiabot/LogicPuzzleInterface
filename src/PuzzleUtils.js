@@ -118,7 +118,7 @@ export const solvedStatus = (correct, incorrect, todo) => {
     return solved
 }
 
-export const checkSolution = (puzzle, solution, tacticSolution, setTacticSolved) => {
+export const checkSolution = (userId, puzzle, solution, tacticSolution, setTacticSolved) => {
     let gameState = puzzleToString(puzzle)
     if (gameState.length != solution.length) {
         console.log("Incorrect formatting for puzzle")
