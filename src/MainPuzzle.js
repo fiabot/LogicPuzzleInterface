@@ -16,6 +16,7 @@ let MainPuzzle = ({ p, gridState, setGridState, instanceId, setInstanceId, start
         if (idleTime > timeout) {
             setStruggling(true);
             setTacticSolved(false);
+            console.log("set tactic solved based on idle time")
         }
     }, 1000);
     useEffect(() => {
