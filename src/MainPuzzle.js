@@ -5,10 +5,9 @@ import StateSelector from "./StateSelector";
 import { useInterval } from './useInterval';
 import { UserContext } from './Context';
 
-let MainPuzzle = ({ p, gridState, setGridState, startTime, timeout = 30, finish, studyMode, struggling, setStruggling }) => {
+let MainPuzzle = ({ p, gridState, setGridState, instanceId, setInstanceId, startTime, timeout = 30, finish, studyMode, struggling, setStruggling }) => {
     let [select, setSelect] = useState("O");
     let [strikes, setStrikes] = useState([]);
-    let [instanceId, setInstanceId] = useState(null);
     let [idleTime, setIdleTime] = useState("O");
     let userId = useContext(UserContext)
     useInterval(() => {

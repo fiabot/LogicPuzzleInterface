@@ -6,7 +6,7 @@ import PuzzleGrid, { checkSolution, clearPuzzle, createPuzzle, puzzleToString, r
 import StateSelector from "./StateSelector";
 import { usePyodide } from './usePyodide';
 
-let TacticsPuzzle = ({ mainP, mainGridState, startTime, studyMode = "PERMANENT", struggling, setStruggling, helpRequested, setHelpRequested }) => {
+let TacticsPuzzle = ({ mainP, mainGridState, mainInstanceId, startTime, studyMode = "PERMANENT", struggling, setStruggling, helpRequested, setHelpRequested }) => {
     let tacticsSolved = []
     let [select, setSelect] = useState("O");
     let [strikes, setStrikes] = useState([]);
@@ -124,7 +124,7 @@ let TacticsPuzzle = ({ mainP, mainGridState, startTime, studyMode = "PERMANENT",
             return (
                 <div className='tacticsSidebar'>
                     <br />
-                    <button className="helpButton" onClick={() => { setHelpRequested(true); addButtonPress(userId, instanceId, startTime, "request_help") }}>Request Help</button>
+                    <button className="helpButton" onClick={() => { setHelpRequested(true); addButtonPress(userId, mainInstanceId, startTime, "request_help") }}>Request Help</button>
                 </div>)
         } else {
             return (
