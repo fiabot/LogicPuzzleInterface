@@ -15,7 +15,7 @@ let MainPuzzle = ({ p, gridState, setGridState, instanceId, setInstanceId, start
         setIdleTime(idleTime + 1);
         if (idleTime > timeout) {
             setStruggling(true);
-            setTacticSolved(false)
+            setTacticSolved(false);
         }
     }, 1000);
     useEffect(() => {
@@ -43,6 +43,11 @@ let MainPuzzle = ({ p, gridState, setGridState, instanceId, setInstanceId, start
         }
         recordStruggling(userId, startTime, struggling, instanceId)
     }, [struggling])
+    useEffect(() => {
+        if (tacticSolved) {
+            setIdleTime(0);
+        }
+    }, [tacticSolved])
 
     let disabled = (studyMode == "FORCED" && !tacticSolved)
     if (p && gridState.length > 0 && gridState[0].length > 0) {
