@@ -95,6 +95,7 @@ let TacticsPuzzle = ({ mainP, mainGridState, mainInstanceId, startTime, studyMod
     useEffect(() => {
         if (studyMode != "REQUESTED" && struggling) {
             setShowTactic(true)
+            console.log("set show tactic based on struggling")
         }
     }, [struggling])
 
