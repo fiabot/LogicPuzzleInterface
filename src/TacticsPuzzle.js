@@ -74,13 +74,14 @@ let TacticsPuzzle = ({ mainP, mainGridState, startTime, studyMode = "PERMANENT",
                         setP(null)
                         setCurrentTactic(chosenTactic)
                         let tactic_puzzle = JSON.parse(genTacticPuzzle(chosenTactic))
-                        let pid = savePuzzle(tactic_puzzle)
-                        tactic_puzzle["pid"] = pid
-                        setP(createPuzzle(tactic_puzzle));
-                        console.log("CURR STATE")
-                        console.log(tactic_puzzle.curr_state)
-                        setGridState(tactic_puzzle.curr_state)
-                        console.log(`Next tactic: ${chosenTactic}`)
+                        savePuzzle(tactic_puzzle).then((db_id) => { 
+                            tactic_puzzle["pid"] = db_id
+                            setP(createPuzzle(tactic_puzzle));
+                            console.log("CURR STATE")
+                            console.log(tactic_puzzle.curr_state)
+                            setGridState(tactic_puzzle.curr_state)
+                            console.log(`Next tactic: ${chosenTactic}`)
+                        })
                     }
                 } catch (error) {
                     console.log(`Error running Python code: ${error}`);
