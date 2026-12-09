@@ -103,7 +103,7 @@ export const addHintToggle = async (userId, instanceId, startTime, hint, striked
     return response["data"]["data"]["idx"]
 }
 
-export const addButtonPress = async (userId, instanceId, startTime, button) => {
+export const addButtonPress = async (userId, instanceId, startTime, button, data={}) => {
     let newTime = new Date()
     let time = newTime - startTime
     console.log(`Log button press ${button} for ${instanceId} at ${time}`)
@@ -117,7 +117,8 @@ export const addButtonPress = async (userId, instanceId, startTime, button) => {
         event: {
             type: "buttonClick",
             button: button,
-        }
+            data: data,
+        },
     })
     console.log("Response: ", response)
     return response["data"]["data"]["idx"]

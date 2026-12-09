@@ -39,6 +39,7 @@ let MODE = "puzzle"
 export default function App() {
   let [puzzle, setPuzzle] = useState(null);
   let [mode, setMode] = useState(MODE)
+  let [finished, setFinished] = useState(false);
   let [pid, setPID] = useState(0)
   let [content, setContent] = useState(<Tutorial imageFolder="tutorialSlides" numSlides={29} canSkip={12} startGame={() => { startGame() }} />);
   let [files, setFiles] = useState();
@@ -63,7 +64,7 @@ export default function App() {
   }, [])
 
   let tutorial = <Tutorial imageFolder="tutorialSlides" numSlides={29} canSkip={12} startGame={() => { startGame() }} />
-  let puzzleManager = <PuzzleManager studyMode={studyMode} files={files} pid={pid} />
+  let puzzleManager = <PuzzleManager studyMode={studyMode} files={files} setFinished={setFinished}/>
 
   let startGame = () => {
     setMode("puzzle")
@@ -82,6 +83,10 @@ export default function App() {
 
     if (mode == "tutorial") {
       return (<div className='parent'>{tutorial}</div>)
+    } else if (finished) {
+      return (<div className = 'parent'>
+        Thank you for playing! Go back to Qualtrics and finish the post-game survey. You can close this tab now.
+      </div>)
     } else {
       return (<div className='parent'>
         <UserContext value={userId}>

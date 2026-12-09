@@ -5,7 +5,7 @@ import StateSelector from "./StateSelector";
 import { useInterval } from './useInterval';
 import { UserContext } from './Context';
 
-let MainPuzzle = ({ p, gridState, setGridState, instanceId, setInstanceId, startTime, timeout = 30, finish, studyMode, struggling, setStruggling }) => {
+let MainPuzzle = ({ p, gridState, setGridState, instanceId, setInstanceId, startTime, timeout = 30, finish, studyMode, struggling, setStruggling, tacticSolved, setTacticSolved }) => {
     let [select, setSelect] = useState("O");
     let [strikes, setStrikes] = useState([]);
     let [idleTime, setIdleTime] = useState("O");
@@ -15,6 +15,7 @@ let MainPuzzle = ({ p, gridState, setGridState, instanceId, setInstanceId, start
         setIdleTime(idleTime + 1);
         if (idleTime > timeout) {
             setStruggling(true);
+            setTacticSolved(false)
         }
     }, 1000);
     useEffect(() => {
@@ -43,7 +44,7 @@ let MainPuzzle = ({ p, gridState, setGridState, instanceId, setInstanceId, start
         recordStruggling(userId, startTime, struggling, instanceId)
     }, [struggling])
 
-    let disabled = (studyMode == "FORCED" && struggling)
+    let disabled = (studyMode == "FORCED" && !tacticSolved)
     if (p && gridState.length > 0 && gridState[0].length > 0) {
         return (<div disabled={disabled} style={{ opacity: disabled ? ".5" : "1", pointerEvents: disabled ? "none" : "auto" }} className="mainPuzzleContainer">
             <h1>Puzzle</h1>
@@ -58,7 +59,7 @@ let MainPuzzle = ({ p, gridState, setGridState, instanceId, setInstanceId, start
                     <Hints hints={p.hints} startTime={startTime} setStrikes={setStrikes} strikes={strikes} instanceId={instanceId} />
                     <button onClick={() => clearPuzzle(userId, gridState, setGridState, strikes, setStrikes, instanceId, startTime)}>Clear Grid</button>
                     <br />
-                    <button onClick={() => recordAndSubmit(userId, instanceId, startTime, finish)}>Finish</button>
+                    <button onClick={() => recordAndSubmit(userId, instanceId, gridState, p.solutionString, startTime, finish)}>Finish</button>
                     <br />
                 </div>
             </div>

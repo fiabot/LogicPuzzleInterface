@@ -83,25 +83,42 @@ const amountCorrect = (gameState, solution) => {
     } else {
         let correct = 0
         let incorrect = 0
-        let total = 0
+        let todo = 0
         for (let i = 0; i < gameState.length; i++) {
             if (gameState[i] == "X" || gameState[i] == "O") {
-                total++;
                 if (gameState[i] == solution[i]) {
                     correct++;
                 } else {
                     incorrect++
                 }
-            } else if (gameState[i] == "*" || gameState[i] == "!" || gameState[i] == "?") {
-                total++
+            } 
+            if (gameState[i] != "O" && solution[i] == "O") {
+                todo++
             }
         }
 
-        return [correct, incorrect, total]
+        return [correct, incorrect, todo]
     }
 }
 
-export const checkSolution = (puzzle, solution, tacticSolution, setStruggling, setHelpRequested, setCurrentTactic) => {
+export const solvedStatus = (correct, incorrect, todo) => {
+    let solved = ""
+    if (correct + incorrect == 0) {
+        solved = "no_moves"
+    } else if (incorrect + todo == 0) {
+        // The solution is complete and correct
+        solved = "solved"
+    } else if (incorrect > 0) {
+        // There is at least one mistake
+        solved = "mistake"
+    } else {
+        // There are no mistakes, but there are still deductions to be made for the tactic
+        solved = "partial"
+    }
+    return solved
+}
+
+export const checkSolution = (puzzle, solution, tacticSolution, setTacticSolved) => {
     let gameState = puzzleToString(puzzle)
     if (gameState.length != solution.length) {
         console.log("Incorrect formatting for puzzle")
@@ -125,55 +142,46 @@ export const checkSolution = (puzzle, solution, tacticSolution, setStruggling, s
         }
     }
 
-    if (correct + incorrect == 0) {
-        alert("There are no moves to check - use the coloured X and O to make moves.")
-    } else if (incorrect + todo == 0) {
-        // The solution is complete and correct
-        alert("Your solution is correct! Apply your new knowledge to the main puzzle.")
-        setStruggling(false)
-        setHelpRequested(false)
-        setCurrentTactic("")
-    } else if (incorrect > 0) {
-        // There is at least one mistake
-        alert("There is at least one mistake in your solution.")
-    } else {
-        // There are no mistakes, but there are still deductions to be made for the tactic
-        alert("Your answers so far are correct, but there is more to discover.")
+    let solved = solvedStatus(correct, incorrect, todo)
+    switch (solved) {
+        case "no_moves": 
+            alert("There are no moves to check - use the coloured X and O to make moves.")
+            break
+        case "solved":
+            alert("Your solution is correct! Apply your new knowledge to the main puzzle.")
+            setTacticSolved(true)
+            break
+        case "mistake":
+            alert("There is at least one mistake in your solution.")
+            break
+        case "partial": 
+            alert("Your answers so far are correct, but there is more to discover.")
+            break
     }
+
+    addButtonPress(userId, instanceId, startTime, "check_solution", {solved: solved})
     return [correct, incorrect, todo]
 }
 
 const isSolved = (gameState, solution) => {
-    let [_0, incorrect, _1] = amountCorrect(gameState, solution)
-
     if (gameState.length != solution.length) {
         console.log("Incorrect formatting for puzzle")
         console.log(gameState)
         console.log(solution)
-        return [0, 0]
-    } else {
-        let correct = 0;
-        let total = 0
-        for (let i = 0; i < gameState.length; i++) {
-            if (solution[i] == "O") {
-                total++
-                if (solution[i] == gameState[i]) {
-                    correct++;
-                }
-            }
-        }
-        return total == correct && incorrect == 0
-    }
+        return null
+    } 
+    let [_, incorrect, todo] = amountCorrect(gameState, solution)
+    return todo == 0 && incorrect == 0
 }
 
 export const recordPuzzle = (userId, puzzle, solution, startTime, instanceId) => {
     let gridStr = puzzleToString(puzzle)
-    let [correct, incorrect, total] = amountCorrect(gridStr, solution)
+    let [correct, incorrect, todo] = amountCorrect(gridStr, solution)
 
     if (instanceId != null) {
         addCellChange(userId, instanceId, startTime, gridStr, correct, incorrect, isSolved(gridStr, solution));
     }
-    return [correct, incorrect, total]
+    return [correct, incorrect, todo]
 }
 
 export const recordStruggling = (userId, startTime, struggling, instanceId) => {
@@ -264,10 +272,11 @@ export const initializePuzzle = (p) => {
     return puzzle
 }
 
-export const recordAndSubmit = (userId, instanceId, startTime, finish) => {
-    console.log("FINAL FIN???")
-    console.log(finish)
-    addButtonPress(userId, instanceId, startTime, "submit");
+export const recordAndSubmit = (userId, instanceId, puzzle, solution, startTime, finish) => {
+    let gridStr = puzzleToString(puzzle)
+    [correct, incorrect, todo] = amountCorrect(gridStr, solution)
+    let solved = solvedStatus(correct, incorrect, todo)
+    addButtonPress(userId, instanceId, startTime, "submit", {correct: correct, incorrect: incorrect, todo: todo, solved: solved});
     finish();
 }
 

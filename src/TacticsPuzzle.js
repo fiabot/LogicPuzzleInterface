@@ -6,7 +6,7 @@ import PuzzleGrid, { checkSolution, clearPuzzle, createPuzzle, puzzleToString, r
 import StateSelector from "./StateSelector";
 import { usePyodide } from './usePyodide';
 
-let TacticsPuzzle = ({ mainP, mainGridState, mainInstanceId, startTime, studyMode = "PERMANENT", struggling, setStruggling, helpRequested, setHelpRequested }) => {
+let TacticsPuzzle = ({ mainP, mainGridState, mainInstanceId, startTime, studyMode = "PERMANENT", struggling, setStruggling, tacticSolved, setTacticSolved, helpRequested, setHelpRequested }) => {
     let tacticsSolved = []
     let [select, setSelect] = useState("O");
     let [strikes, setStrikes] = useState([]);
@@ -71,6 +71,7 @@ let TacticsPuzzle = ({ mainP, mainGridState, mainInstanceId, startTime, studyMod
                     if (chosenTactic != currentTactic) {
                         setStruggling(false)
                         setHelpRequested(false)
+                        setTacticSolved(true)
                         setP(null)
                         setCurrentTactic(chosenTactic)
                         let tactic_puzzle = JSON.parse(genTacticPuzzle(chosenTactic))
@@ -117,7 +118,7 @@ let TacticsPuzzle = ({ mainP, mainGridState, mainInstanceId, startTime, studyMod
                         <h3>Select Mark</h3>
                         <StateSelector selected={select} setSelect={setSelect} />
                         <button onClick={() => clearPuzzle(userId, gridState, setGridState, strikes, setStrikes, instanceId, startTime)}>Clear Grid</button>
-                        <button onClick={() => checkSolution(gridState, p.solutionString, p.tacticSolution, setStruggling, setHelpRequested, setCurrentTactic)}>Check Solution</button>
+                        <button onClick={() => checkSolution(gridState, p.solutionString, p.tacticSolution, setTacticSolved)}>Check Solution</button>
                     </div>);
             }
         } else if (studyMode == "REQUESTED") {
