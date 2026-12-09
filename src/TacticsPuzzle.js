@@ -6,7 +6,7 @@ import PuzzleGrid, { checkSolution, clearPuzzle, createPuzzle, puzzleToString, r
 import StateSelector from "./StateSelector";
 import { usePyodide } from './usePyodide';
 
-let TacticsPuzzle = ({ mainP, mainGridState, mainInstanceId, startTime, studyMode = "PERMANENT", struggling, setStruggling, tacticSolved, setTacticSolved, helpRequested, setHelpRequested }) => {
+let TacticsPuzzle = ({ mainP, mainGridState, mainInstanceId, startTime, studyMode = "PERMANENT", struggling, showTactic, setShowTactic, tacticSolved, setTacticSolved }) => {
     let tacticsSolved = []
     let [select, setSelect] = useState("O");
     let [strikes, setStrikes] = useState([]);
@@ -69,11 +69,10 @@ let TacticsPuzzle = ({ mainP, mainGridState, mainInstanceId, startTime, studyMod
                     console.log("current: ")
                     console.log(currentTactic)
                     if (chosenTactic != currentTactic) {
-                        setStruggling(false)
-                        setHelpRequested(false)
-                        setTacticSolved(true)
+                        setShowTactic(false)
                         setP(null)
                         setCurrentTactic(chosenTactic)
+                        setTacticSolved(false)
                         let tactic_puzzle = JSON.parse(genTacticPuzzle(chosenTactic))
                         savePuzzle(tactic_puzzle).then((db_id) => { 
                             tactic_puzzle.id = db_id
@@ -91,7 +90,13 @@ let TacticsPuzzle = ({ mainP, mainGridState, mainInstanceId, startTime, studyMod
             updateTacticsPuzzle()
             // TODO: when tactic is solved, add to tacticsSolved
         }
-    }, [mainGridState, mainP, pyodide, struggling]);
+    }, [mainGridState, mainP, pyodide]);
+
+    useEffect(() => {
+        if (studyMode == "PASSIVE" && struggling) {
+            setShowTactic(true)
+        }
+    }, [struggling])
 
     // Propagate main puzzle state to be used to select tactic problems.
     // Selecting which tactic:
@@ -100,7 +105,7 @@ let TacticsPuzzle = ({ mainP, mainGridState, mainInstanceId, startTime, studyMod
     // Record which tactic problems are supplied when, as well as the clicks on the tactics problems. 
 
     if (studyMode != "NONE") {
-        if (studyMode == "PERMANENT" || (studyMode != "REQUESTED" && struggling) || helpRequested) {
+        if (studyMode == "PERMANENT" || showTactic) {
             if (!p || gridState.length == 0 || gridState[0].length == 0) {
                 return (
                     <div className='tacticsSidebar'>
@@ -125,7 +130,7 @@ let TacticsPuzzle = ({ mainP, mainGridState, mainInstanceId, startTime, studyMod
             return (
                 <div className='tacticsSidebar'>
                     <br />
-                    <button className="helpButton" onClick={() => { setHelpRequested(true); addButtonPress(userId, mainInstanceId, startTime, "request_help") }}>Request Help</button>
+                    <button className="helpButton" onClick={() => { setShowTactic(true); addButtonPress(userId, mainInstanceId, startTime, "request_help") }}>Request Help</button>
                 </div>)
         } else {
             return (

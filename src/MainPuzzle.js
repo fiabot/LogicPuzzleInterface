@@ -5,7 +5,7 @@ import StateSelector from "./StateSelector";
 import { useInterval } from './useInterval';
 import { UserContext } from './Context';
 
-let MainPuzzle = ({ p, gridState, setGridState, instanceId, setInstanceId, startTime, timeout = 30, finish, studyMode, struggling, setStruggling, tacticSolved, setTacticSolved }) => {
+let MainPuzzle = ({ p, gridState, setGridState, instanceId, setInstanceId, startTime, timeout = 30, finish, studyMode, struggling, setStruggling }) => {
     let [select, setSelect] = useState("O");
     let [strikes, setStrikes] = useState([]);
     let [idleTime, setIdleTime] = useState("O");
@@ -13,11 +13,6 @@ let MainPuzzle = ({ p, gridState, setGridState, instanceId, setInstanceId, start
     useInterval(() => {
         // Your custom logic here
         setIdleTime(idleTime + 1);
-        if (idleTime > timeout && (!struggling || tacticSolved)) {
-            setStruggling(true);
-            setTacticSolved(false);
-            console.log(`set tactic solved and struggling based on idle time ${idleTime}`)
-        }
     }, 1000);
     useEffect(() => {
         if (p) {
@@ -35,24 +30,23 @@ let MainPuzzle = ({ p, gridState, setGridState, instanceId, setInstanceId, start
         }
 
         if (!hasError) {
+            setStruggling(false)
             setIdleTime(0);
         }
     }, [gridState]);
     useEffect(() => {
         if (!struggling) {
-            console.log("reset idle time - struggling")
             setIdleTime(0);
         }
         recordStruggling(userId, startTime, struggling, instanceId)
     }, [struggling])
     useEffect(() => {
-        if (tacticSolved) {
-            console.log("reset idle time - tacticSolved")
-            setIdleTime(0);
+        if (idleTime > timeout && !struggling) {
+            setStruggling(true);
         }
-    }, [tacticSolved])
+    }, [idleTime])
 
-    let disabled = (studyMode == "FORCED" && !tacticSolved)
+    let disabled = (studyMode == "FORCED" && (showTactic && !tacticSolved))
     if (p && gridState.length > 0 && gridState[0].length > 0) {
         return (<div disabled={disabled} style={{ opacity: disabled ? ".5" : "1", pointerEvents: disabled ? "none" : "auto" }} className="mainPuzzleContainer">
             <h1>Puzzle</h1>

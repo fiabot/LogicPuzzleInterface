@@ -7,9 +7,9 @@ let Puzzle = ({ file, studyMode = "PERMANENT", finish }) => {
     let [mainP, setMainP] = useState(null)
     let [mainGridState, setMainGridState] = useState([[]])
     let [mainInstanceId, setMainInstanceId] = useState(null)
-    let [struggling, setStruggling] = useState(false)
-    let [tacticSolved, setTacticSolved] = useState(true)
-    let [helpRequested, setHelpRequested] = useState(false)
+    let [struggling, setStruggling] = useState(false) // User is "struggling" when they have not made progress on the main puzzle
+    let [tacticSolved, setTacticSolved] = useState(true) // Tactic is solved when the user has solved the current tactic puzzle, and unsolved when there is a tactic puzzle shown that they have not solved
+    let [showTactic, setShowTactic] = useState(false) // Whether to show the tactic puzzle
     let [startTime, setStartTime] = useState(null)
     if (file && !mainP) {
         loadPuzzle(file, setMainP)
@@ -20,8 +20,8 @@ let Puzzle = ({ file, studyMode = "PERMANENT", finish }) => {
     let timeout = 30
     return (
         <div className="puzzleArea">
-            <MainPuzzle p={mainP} gridState={mainGridState} setGridState={setMainGridState} instanceId={mainInstanceId} setInstanceId={setMainInstanceId} startTime={startTime} timeout={timeout} studyMode={studyMode} finish={finish} struggling={struggling} setStruggling={setStruggling} tacticSolved={tacticSolved} setTacticSolved={setTacticSolved} setHelpRequested={setHelpRequested} />
-            <TacticsPuzzle mainP={mainP} mainGridState={mainGridState} mainInstanceId={mainInstanceId} startTime={startTime} studyMode={studyMode} struggling={struggling} setStruggling={setStruggling} tacticSolved={tacticSolved} setTacticSolved={setTacticSolved} helpRequested={helpRequested} setHelpRequested={setHelpRequested} />
+            <MainPuzzle p={mainP} gridState={mainGridState} setGridState={setMainGridState} instanceId={mainInstanceId} setInstanceId={setMainInstanceId} startTime={startTime} timeout={timeout} studyMode={studyMode} finish={finish} struggling={struggling} setStruggling={setStruggling} tacticSolved={tacticSolved} />
+            <TacticsPuzzle mainP={mainP} mainGridState={mainGridState} mainInstanceId={mainInstanceId} startTime={startTime} studyMode={studyMode} tacticSolved={tacticSolved} setTacticSolved={setTacticSolved} />
         </div>);
 }
 
