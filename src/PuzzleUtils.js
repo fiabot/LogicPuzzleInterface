@@ -274,7 +274,7 @@ export const initializePuzzle = (p) => {
 
 export const recordAndSubmit = (userId, instanceId, puzzle, solution, startTime, finish) => {
     let gridStr = puzzleToString(puzzle)
-    [correct, incorrect, todo] = amountCorrect(gridStr, solution)
+    let [correct, incorrect, todo] = amountCorrect(gridStr, solution)
     let solved = solvedStatus(correct, incorrect, todo)
     addButtonPress(userId, instanceId, startTime, "submit", {correct: correct, incorrect: incorrect, todo: todo, solved: solved});
     finish();
