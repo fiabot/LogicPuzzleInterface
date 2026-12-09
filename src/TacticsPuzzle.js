@@ -6,7 +6,7 @@ import PuzzleGrid, { checkSolution, clearPuzzle, createPuzzle, puzzleToString, r
 import StateSelector from "./StateSelector";
 import { usePyodide } from './usePyodide';
 
-let TacticsPuzzle = ({ mainP, mainGridState, mainInstanceId, startTime, studyMode = "PERMANENT", struggling, showTactic, setShowTactic, tacticSolved, setTacticSolved }) => {
+let TacticsPuzzle = ({ mainP, mainGridState, mainInstanceId, startTime, studyMode = "PERMANENT", struggling, showTactic, setShowTactic, setTacticSolved }) => {
     let tacticsSolved = []
     let [select, setSelect] = useState("O");
     let [strikes, setStrikes] = useState([]);
@@ -23,6 +23,14 @@ let TacticsPuzzle = ({ mainP, mainGridState, mainInstanceId, startTime, studyMod
             recordPuzzle(userId, gridState, p.solutionString, startTime, instanceId)
         }
     }, [gridState]);
+
+    useEffect(() => {
+        console.log("struggling has changed")
+        if (studyMode != "REQUESTED" && struggling) {
+            setShowTactic(true)
+            console.log("set show tactic based on struggling")
+        }
+    }, [struggling])
 
     const {
         pyodide,
@@ -92,12 +100,7 @@ let TacticsPuzzle = ({ mainP, mainGridState, mainInstanceId, startTime, studyMod
         }
     }, [mainGridState, mainP, pyodide]);
 
-    useEffect(() => {
-        if (studyMode != "REQUESTED" && struggling) {
-            setShowTactic(true)
-            console.log("set show tactic based on struggling")
-        }
-    }, [struggling])
+    
 
     // Propagate main puzzle state to be used to select tactic problems.
     // Selecting which tactic:

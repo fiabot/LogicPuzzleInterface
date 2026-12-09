@@ -42,6 +42,9 @@ let Hints = ({hints, startTime, strikes, setStrikes, instanceId}) => {
 
     let hintsList = hints.map((hint, idx) => makeHint(hint, setStrikes, idx))
     hintsList = <ol>{hintsList}</ol>
+    if (hints.length == 0) {
+        hintsList = <p>No clues are available. Make one or more deductions based on the state of the puzzle grid.</p>
+    }
 
     return (
         <div>
