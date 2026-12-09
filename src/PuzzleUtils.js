@@ -277,10 +277,13 @@ let PuzzleGrid = ({ puzzleName, puzzle, setPuzzle, select, setInstanceId, p, sta
     let userId = useContext(UserContext)
 
     useEffect(() => {
-        async function fetchData() {
+        async function logPuzzle() {
             // You can await here
             createGamePlayInstance(userId, p.pid, startTime).then((db_id) => { setInstanceId(db_id); })
-        } fetchData()
+        }
+        if (p != null) {
+            logPuzzle()
+        }
     }, [p]);
 
     let rowLength = p.leftRight.length;
