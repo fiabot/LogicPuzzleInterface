@@ -20,8 +20,8 @@ let Puzzle = ({ file, studyMode = "PERMANENT", finish }) => {
     let timeout = 30
     return (
         <div className="puzzleArea">
-            <MainPuzzle p={mainP} gridState={mainGridState} setGridState={setMainGridState} instanceId={mainInstanceId} setInstanceId={setMainInstanceId} startTime={startTime} timeout={timeout} studyMode={studyMode} finish={finish} struggling={struggling} setStruggling={setStruggling} tacticSolved={tacticSolved} />
-            <TacticsPuzzle mainP={mainP} mainGridState={mainGridState} mainInstanceId={mainInstanceId} startTime={startTime} studyMode={studyMode} tacticSolved={tacticSolved} setTacticSolved={setTacticSolved} />
+            <MainPuzzle p={mainP} gridState={mainGridState} setGridState={setMainGridState} instanceId={mainInstanceId} setInstanceId={setMainInstanceId} startTime={startTime} timeout={timeout} studyMode={studyMode} finish={finish} struggling={struggling} setStruggling={setStruggling} tacticSolved={tacticSolved} showTactic={showTactic} />
+            <TacticsPuzzle mainP={mainP} mainGridState={mainGridState} mainInstanceId={mainInstanceId} startTime={startTime} studyMode={studyMode} tacticSolved={tacticSolved} setTacticSolved={setTacticSolved} setShowTactic={setShowTactic} showTactic={showTactic}/>
         </div>);
 }
 

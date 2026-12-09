@@ -93,7 +93,7 @@ let TacticsPuzzle = ({ mainP, mainGridState, mainInstanceId, startTime, studyMod
     }, [mainGridState, mainP, pyodide]);
 
     useEffect(() => {
-        if (studyMode == "PASSIVE" && struggling) {
+        if (studyMode != "REQUESTED" && struggling) {
             setShowTactic(true)
         }
     }, [struggling])
