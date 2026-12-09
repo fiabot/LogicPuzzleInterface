@@ -118,7 +118,7 @@ let TacticsPuzzle = ({ mainP, mainGridState, mainInstanceId, startTime, studyMod
                         <h3>Select Mark</h3>
                         <StateSelector selected={select} setSelect={setSelect} />
                         <button onClick={() => clearPuzzle(userId, gridState, setGridState, strikes, setStrikes, instanceId, startTime)}>Clear Grid</button>
-                        <button onClick={() => checkSolution(userId, instanceId, gridState, p.solutionString, p.tacticSolution, setTacticSolved)}>Check Solution</button>
+                        <button onClick={() => checkSolution(userId, instanceId, startTime, gridState, p.solutionString, p.tacticSolution, setTacticSolved)}>Check Solution</button>
                     </div>);
             }
         } else if (studyMode == "REQUESTED") {
