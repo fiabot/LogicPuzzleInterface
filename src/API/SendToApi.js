@@ -35,7 +35,9 @@ export const createGamePlayInstance = async (userId, pid, startTime) => {
 }
 
 export const savePuzzle = async (puzzle_data) => {
+    console.log(`Log save tactic puzzle: ${puzzle_data}`)
     let response = await api.post(ADD_PUZZLE, puzzle_data)
+    console.log("Response: ", response)
     return response["data"]["data"]["db_id"]
 }
 
