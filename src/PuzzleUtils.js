@@ -281,7 +281,7 @@ let PuzzleGrid = ({ puzzleName, puzzle, setPuzzle, select, setInstanceId, p, sta
             // You can await here
             createGamePlayInstance(userId, p.pid, startTime).then((db_id) => { setInstanceId(db_id); })
         }
-        if (p != null && p != undefined) {
+        if (p != null) {
             logPuzzle()
         }
     }, [p]);

@@ -75,7 +75,7 @@ let TacticsPuzzle = ({ mainP, mainGridState, startTime, studyMode = "PERMANENT",
                         setCurrentTactic(chosenTactic)
                         let tactic_puzzle = JSON.parse(genTacticPuzzle(chosenTactic))
                         savePuzzle(tactic_puzzle).then((db_id) => { 
-                            tactic_puzzle["pid"] = db_id
+                            tactic_puzzle.id = db_id
                             setP(createPuzzle(tactic_puzzle));
                             console.log("CURR STATE")
                             console.log(tactic_puzzle.curr_state)
