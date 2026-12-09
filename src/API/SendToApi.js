@@ -21,7 +21,7 @@ export const addSubject = async (userId, studyMode) => {
 export const createGamePlayInstance = async (userId, pid, startTime) => {
     let newTime = new Date()
     let time = newTime - startTime
-    console.log(`Log create game play instance for puzzle ${pid} at ${time}`)
+    console.log(`Log create game play instance for user ${userId} starting puzzle ${pid} at ${time}`)
     if (DEBUG) {
         return
     }
