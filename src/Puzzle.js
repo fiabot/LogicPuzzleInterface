@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
 import MainPuzzle from "./MainPuzzle";
 import { loadPuzzle, recordStruggling } from "./PuzzleUtils";
 import TacticsPuzzle from "./TacticsPuzzle";
+import { UserContext } from './Context';
 
 let Puzzle = ({ file, studyMode = "PERMANENT", finish }) => {
     let [mainP, setMainP] = useState(null)
@@ -11,6 +12,7 @@ let Puzzle = ({ file, studyMode = "PERMANENT", finish }) => {
     let [tacticSolved, setTacticSolved] = useState(true) // Tactic is solved when the user has solved the current tactic puzzle, and unsolved when there is a tactic puzzle shown that they have not solved
     let [showTactic, setShowTactic] = useState(false) // Whether to show the tactic puzzle
     let [startTime, setStartTime] = useState(null)
+    let userId = useContext(UserContext)
     if (file && !mainP) {
         loadPuzzle(file, setMainP)
     }
