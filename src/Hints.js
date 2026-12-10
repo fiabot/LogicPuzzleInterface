@@ -1,5 +1,5 @@
 import { useContext } from "react"
-import { addHintToggle } from "./Firestore/sendData"
+import { addHintToggle } from "./API/SendToApi"
 import { UserContext } from "./Context"
 
 let recordHint = (userId, startTime, hint, strikes, i, instanceId) =>{
