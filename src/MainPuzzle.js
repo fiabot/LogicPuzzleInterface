@@ -1,11 +1,11 @@
 import { useContext, useEffect, useState } from 'react';
+import { UserContext } from './Context';
 import Hints from "./Hints";
 import PuzzleGrid, { clearPuzzle, initializePuzzle, recordAndSubmit, recordPuzzle, recordStruggling } from "./PuzzleUtils";
 import StateSelector from "./StateSelector";
 import { useInterval } from './useInterval';
-import { UserContext } from './Context';
 
-let MainPuzzle = ({ p, gridState, setGridState, instanceId, setInstanceId, startTime, timeout = 30, finish, studyMode, struggling, setStruggling, showTactic}) => {
+let MainPuzzle = ({ p, gridState, setGridState, instanceId, setInstanceId, startTime, timeout = 30, finish, studyMode, struggling, setStruggling, showTactic, tacticSolved }) => {
     let [select, setSelect] = useState("O");
     let [strikes, setStrikes] = useState([]);
     let [idleTime, setIdleTime] = useState("O");
