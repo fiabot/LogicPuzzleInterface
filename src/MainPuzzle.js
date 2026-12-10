@@ -30,6 +30,7 @@ let MainPuzzle = ({ p, gridState, setGridState, instanceId, setInstanceId, start
         }
 
         if (!hasError) {
+            console.log("set not struggling after grid change")
             setStruggling(false)
             setIdleTime(0);
         }
