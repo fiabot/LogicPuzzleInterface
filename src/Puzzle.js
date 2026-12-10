@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import MainPuzzle from "./MainPuzzle";
-import { loadPuzzle } from "./PuzzleUtils";
+import { loadPuzzle, recordStruggling } from "./PuzzleUtils";
 import TacticsPuzzle from "./TacticsPuzzle";
 
 let Puzzle = ({ file, studyMode = "PERMANENT", finish }) => {

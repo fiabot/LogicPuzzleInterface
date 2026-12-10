@@ -1,7 +1,7 @@
 import { useContext, useEffect, useState } from 'react';
 import { UserContext } from './Context';
 import Hints from "./Hints";
-import PuzzleGrid, { clearPuzzle, initializePuzzle, recordAndSubmit, recordPuzzle, recordStruggling } from "./PuzzleUtils";
+import PuzzleGrid, { clearPuzzle, initializePuzzle, recordAndSubmit, recordPuzzle } from "./PuzzleUtils";
 import StateSelector from "./StateSelector";
 import { useInterval } from './useInterval';
 
