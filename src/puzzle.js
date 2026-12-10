@@ -18,6 +18,7 @@ let Puzzle = ({ file, studyMode = "PERMANENT", finish }) => {
         setStartTime(new Date())
     }, [])
     useEffect(() => {
+        recordStruggling(userId, startTime, struggling, instanceId)
         if (studyMode != "REQUESTED" && struggling) {
             console.log("!!!!show tactic due to struggling")
             setShowTactic(true)

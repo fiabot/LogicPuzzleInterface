@@ -29,18 +29,10 @@ let MainPuzzle = ({ p, gridState, setGridState, instanceId, setInstanceId, start
             }
         }
 
-        if (!hasError) {
-            console.log("!!!!unset struggling due to no error")
-            setStruggling(false)
-            setIdleTime(0);
-        }
+        // User is working on the main puzzle.
+        console.log("!!! Reset idle time as user is working")
+        setIdleTime(0);
     }, [gridState]);
-    useEffect(() => {
-        if (!struggling) {
-            setIdleTime(0);
-        }
-        recordStruggling(userId, startTime, struggling, instanceId)
-    }, [struggling])
     useEffect(() => {
         if (idleTime > timeout && !struggling) {
             console.log("!!!!set struggling due to idle time")
