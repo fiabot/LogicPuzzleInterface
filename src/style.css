@@ -57,6 +57,7 @@ p {
 .topCategoryText {
     font-size: 2vmin;
 }
+
 .leftCategoryText {
     writing-mode: vertical-lr;
     display: inline-block;
@@ -190,6 +191,7 @@ p {
 .mainPuzzleContainer {
     flex: 1;
 }
+
 .mainPuzzle {
     display: flex;
     justify-content: center;
@@ -283,7 +285,7 @@ li {
 }
 
 .surveyImg {
-    width:50vmin;
+    width: 50vmin;
 }
 
 .nextButton {
@@ -303,24 +305,24 @@ li {
 }
 
 .helpButton:hover {
-    background-color:rgba(32, 178, 171, 0.761);
-    transition: 0.7s;
+    background-color: rgba(32, 178, 171, 0.761);
+    transition: 0.5s;
 }
 
 .survey ul {
     list-style-type: none;
 }
 
-.survey li input[type="radio"]{
-    width: 2vmin; 
+.survey li input[type="radio"] {
+    width: 2vmin;
     height: 2vmin;
 }
 
-.survey li label{
+.survey li label {
     font-size: 2vmin;
 }
 
-.survey h1{
+.survey h1 {
     font-size: 2vmin;
 }
 
@@ -344,18 +346,18 @@ li {
     position: relative;
     width: 70%;
     margin: 0 auto;
-    
+
 }
 
 
-.consent div{
+.consent div {
     margin: 5vmin, 10vmin;
     justify-content: center;
 
-    
+
 }
 
-.consent img{
+.consent img {
     width: 100%;
 }
 
@@ -367,25 +369,31 @@ li {
     justify-content: center;
 }
 
-.consentButtonLeft{
-    position: absolute; /* becomes a layer */
-    left: 0; /* relative to its parent wrapper */
-    bottom:9.3%; /* relative to its parent wrapper */
+.consentButtonLeft {
+    position: absolute;
+    /* becomes a layer */
+    left: 0;
+    /* relative to its parent wrapper */
+    bottom: 9.3%;
+    /* relative to its parent wrapper */
     z-index: 2;
     height: 4%;
     width: 45%;
-    margin:3vmin;
+    margin: 3vmin;
     font-size: 2vmin;
 
 }
 
-.consentButtonRight{
-    position: absolute; /* becomes a layer */
-    right: 0; /* relative to its parent wrapper */
-    bottom:9%; /* relative to its parent wrapper */
+.consentButtonRight {
+    position: absolute;
+    /* becomes a layer */
+    right: 0;
+    /* relative to its parent wrapper */
+    bottom: 9%;
+    /* relative to its parent wrapper */
     z-index: 2;
     height: 4%;
-    margin:3vmin;
+    margin: 3vmin;
     font-size: 2vmin;
     width: 45%;
 
@@ -402,43 +410,46 @@ li {
     display: flex;
     justify-content: center;
     align-items: center;
-  }
-  
-  /* Popup container styling */
-  .popup {
+}
+
+/* Popup container styling */
+.popup {
     background: white;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     width: 600px;
     position: relative;
-  }
-  
-  /* Content area of the popup */
-  .popup-content {
+}
+
+/* Content area of the popup */
+.popup-content {
     padding: 20px;
     background-color: white;
-  }
-  
+}
 
-  .popup-header {
-    cursor: grab; /* Indicates that the element is draggable */
+
+.popup-header {
+    cursor: grab;
+    /* Indicates that the element is draggable */
     background: #3498db;
     color: white;
     padding: 5px;
     border-top-left-radius: 8px;
     border-top-right-radius: 8px;
-  }
+}
 
-  
-  
-  /* Close button styling */
-  .popup-close {
+
+
+/* Close button styling */
+.popup-close {
     border: none;
     background: #e74c3c;
     color: white;
     border-radius: 4px;
     padding: 5px 10px;
     cursor: pointer;
-  }
+}
 
-  textarea { font-size: 18px; }
+textarea {
+    font-size: 18px;
+}
