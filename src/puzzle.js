@@ -17,6 +17,13 @@ let Puzzle = ({ file, studyMode = "PERMANENT", finish }) => {
     useEffect(() => {
         setStartTime(new Date())
     }, [])
+    useEffect(() => {
+        console.log("struggling has changed")
+        if (studyMode != "REQUESTED" && struggling) {
+            setShowTactic(true)
+            console.log("set show tactic based on struggling")
+        }
+    }, [struggling])
     let timeout = 30
     return (
         <div className="puzzleArea">

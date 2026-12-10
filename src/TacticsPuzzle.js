@@ -24,14 +24,6 @@ let TacticsPuzzle = ({ mainP, mainGridState, mainInstanceId, startTime, studyMod
         }
     }, [gridState]);
 
-    useEffect(() => {
-        console.log("struggling has changed")
-        if (studyMode != "REQUESTED" && struggling) {
-            setShowTactic(true)
-            console.log("set show tactic based on struggling")
-        }
-    }, [struggling])
-
     const {
         pyodide,
         loading: pyodideLoading,
