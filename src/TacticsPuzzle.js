@@ -70,6 +70,7 @@ let TacticsPuzzle = ({ mainP, mainGridState, mainInstanceId, startTime, studyMod
                     console.log(currentTactic)
                     if (chosenTactic != currentTactic) {
                         setShowTactic(false)
+                        console.log("!!!!Don't show tactic as tactic has changed")
                         setP(null)
                         setCurrentTactic(chosenTactic)
                         setTacticSolved(false)

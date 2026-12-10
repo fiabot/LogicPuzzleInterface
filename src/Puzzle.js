@@ -19,6 +19,7 @@ let Puzzle = ({ file, studyMode = "PERMANENT", finish }) => {
     }, [])
     useEffect(() => {
         if (studyMode != "REQUESTED" && struggling) {
+            console.log("!!!!show tactic due to struggling")
             setShowTactic(true)
         }
     }, [struggling])
