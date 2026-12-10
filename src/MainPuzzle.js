@@ -30,7 +30,6 @@ let MainPuzzle = ({ p, gridState, setGridState, instanceId, setInstanceId, start
         }
 
         if (!hasError) {
-            console.log("set not struggling after grid change")
             setStruggling(false)
             setIdleTime(0);
         }
@@ -44,7 +43,6 @@ let MainPuzzle = ({ p, gridState, setGridState, instanceId, setInstanceId, start
     useEffect(() => {
         if (idleTime > timeout && !struggling) {
             setStruggling(true);
-            console.log("Set struggling based on idle time.")
         }
     }, [idleTime])
 
