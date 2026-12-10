@@ -70,7 +70,6 @@ let TacticsPuzzle = ({ mainP, mainGridState, mainInstanceId, startTime, studyMod
                     console.log(currentTactic)
                     if (chosenTactic != currentTactic) {
                         setShowTactic(false)
-                        console.log("!!!!Don't show tactic as tactic has changed")
                         setP(null)
                         setCurrentTactic(chosenTactic)
                         setTacticSolved(false)
@@ -124,11 +123,20 @@ let TacticsPuzzle = ({ mainP, mainGridState, mainInstanceId, startTime, studyMod
                     </div>);
             }
         } else if (studyMode == "REQUESTED") {
+            if (!p || gridState.length == 0 || gridState[0].length == 0) {
+                // Only show Request Help if it is available
+                return (
+                    <div className='tacticsSidebar'>
+                        ...Loading
+                    </div>
+                )
+            } else {
             return (
                 <div className='tacticsSidebar'>
                     <br />
                     <button className="helpButton" onClick={() => { setShowTactic(true); addButtonPress(userId, mainInstanceId, startTime, "request_help") }}>Request Help</button>
                 </div>)
+            }
         } else {
             return (
                 <div className='tacticsSidebar'>
