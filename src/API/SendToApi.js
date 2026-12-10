@@ -94,8 +94,8 @@ export const addHintToggle = async (userId, instanceId, startTime, hint, striked
     let response = await api.post(ADD_EVENT, {
         userId: userId,
         gameplayId: instanceId,
+        time: time,
         event: {
-            time: time,
             type: "hintToggle",
             hint: hint,
             striked: striked,
