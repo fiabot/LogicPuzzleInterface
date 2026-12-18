@@ -49,9 +49,8 @@ export default function App() {
   useEffect(() => {
 
     let study_modes = ["NONE", "REQUESTED", "PASSIVE", "FORCED", "PERMANENT"];
-    let mode_i = Math.floor(Math.random() * study_modes.length);
-    setStudyMode(study_modes[mode_i])
-    console.log(`Study mode: ${study_modes[mode_i]}`)
+    // let mode_i = Math.floor(Math.random() * study_modes.length);
+    // setStudyMode(study_modes[mode_i])
 
     let files = ["puzzles/hub.json"]
     setFiles(files)
@@ -59,8 +58,10 @@ export default function App() {
     const queryString = window.location.search
     const params = new URLSearchParams(queryString)
     setUserId(params.get("userId"))
+    setStudyMode(study_modes[params.get("mode")])
     console.log(`User ID: ${params.get("userId")}`)
-    addSubject(params.get("userId"), study_modes[mode_i])
+    console.log(`Study mode: ${study_modes[params.get("mode")]}`)
+    addSubject(params.get("userId"), study_modes[params.get("mode")])
   }, [])
 
   let tutorial = <Tutorial imageFolder="tutorialSlides" numSlides={29} canSkip={12} startGame={() => { startGame() }} />
